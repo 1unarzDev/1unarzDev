@@ -134,7 +134,7 @@ CARDS = [
          ships=['RoboBoat', 'LLM safety'], href=GH + 'crane_explain_ros'),
     dict(key='control', title='Control & math', accent='#ff9a6e',
          tools='linear dynamical systems · underactuated control · thrust allocation · game theory · co-design',
-         ships=['Wrong Gradient', 'Swarm'], href=GH + 'the_wrong_gradient'),
+         ships=['Wrong Gradient', 'Swarm'], href=GH + 'fleet_coordination'),
     dict(key='infra', title='Systems & networks', accent='#7fb8ff',
          tools='mesh networks · double NAT · reverse-proxy tunnels · compute clusters · Linux admin · Dev Containers',
          ships=['astro_dock', 'cx'], href=GH + 'cx'),
