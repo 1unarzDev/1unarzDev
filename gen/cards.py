@@ -128,7 +128,7 @@ CARDS = [
          ships=['RoboBoat', 'RoboSub'], href='https://github.com/MHSeals/mhseals_nav'),
     dict(key='sim', title='Simulation', accent='#6ef6ff',
          tools='Fossen hydrodynamics · 6-DoF rotor dynamics · RK4 · Bayesian system ID · sim-in-the-loop · replay',
-         ships=['CRANE', 'Co-design'], href=GH + 'crane_ml'),
+         ships=['CRANE', 'Co-design'], href=GH + 'crane_sim'),
     dict(key='learn', title='Vision & ML', accent='#c8a6ff',
          tools='CNN detection · 3D tracking · RL (PPO) · stereo depth · conformal prediction · LLM evals · verifiers',
          ships=['RoboBoat', 'LLM safety'], href=GH + 'crane_explain_ros'),
