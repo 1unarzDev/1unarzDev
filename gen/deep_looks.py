@@ -3,12 +3,12 @@ Japanese set pieces. deep3.render() calls apply_palette() and extras() for the a
 import math, random
 from engine import Layer, mix as hmix
 
-LOOK = 'classic'
+LOOK = 'moonlit'   # live look; 'classic' is the original scene
 
 def _phases(day, kind):
     """Derive dawn/dusk/night from a day palette by tinting toward that light, so hues stay related."""
     from engine import mix
-    tint = {'dawn': ('#e8a0b0', .18, .12), 'dusk': ('#c86a7a', .20, .30), 'night': ('#05060c', 0, .62)}
+    tint = {'dawn': ('#c89ab8', .14, .18), 'dusk': ('#9a6a8a', .16, .32), 'night': ('#05060c', 0, .62)}
     out = {'day': day}
     for ph, (c, t, dk) in tint.items():
         pal = [mix(mix(x, c, t), '#05060c', dk * (0.6 if kind == 'glass' else 1)) for x in day]
@@ -26,10 +26,13 @@ def _look(water, sand, glass, sonar, hud, fish2, kelp=None, grass=None, bands=14
 LOOKS = {
     'classic': dict(elements=()),
     # calm night-ocean: desaturated navy, slate sand, pale mint stones, soft aqua instruments
-    'moonlit': _look(['#2a4a6e', '#203c5c', '#172e48', '#0d1c30'], ['#151c28', '#2e3846', '#5e6a78', '#a8b2bc'],
-                     ['#4f8a8e', '#7cb8b4', '#b8e2d8', '#effaf6'], ('#a8dcd8', '#78b8b6', '#e8faf6'), '#9fd6d2',
-                     {'p': '#b8d4e0', 'P': '#e8f2f6'},
-                     kelp=('#26383a', '#3a524e', '#56706a', '#7c9a8c'), grass=('#22363a', '#365250', '#56766e')),
+    # calm night-ocean, tuned to the 'quiet-moon' cards: deep saturated navy, dark slate sand,
+    # glowing mint stones, instruments in the cards' marker aqua
+    'moonlit': dict(_look(['#1f3d66', '#183256', '#112643', '#0a182d'], ['#0d121b', '#1f2836', '#3f4b5c', '#6f7d90'],
+                          ['#3f948c', '#5cc4b4', '#a2eedc', '#f0fffa'], ('#a8e4dc', '#6fbcb6', '#eafcf8'), '#9fd6d2',
+                          {'p': '#b8d4e0', 'P': '#e8f2f6'},
+                          kelp=('#1e3236', '#2e4a4a', '#46666a', '#6a8c8a'), grass=('#1a3034', '#2a4848', '#466a66')),
+                    shafts=0.55, hud_r='#f2b3c6'),   # right labels in the tide's blossom end
     # bridges to the plum cards: indigo-violet water, mauve sand, peach-to-cream stones, blush labels
     'dusk': _look(['#3a3a6e', '#2f2e5c', '#242248', '#171530'], ['#1a1626', '#3a3244', '#6e6070', '#b8a6aa'],
                   ['#9a6a78', '#d89a98', '#f6c6aa', '#fff0e0'], ('#f4c8c8', '#d89aa4', '#fff2ee'), '#f2b8c4',

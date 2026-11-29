@@ -52,7 +52,7 @@ def render(show_unconfirmed=True, theme='dark'):
                 continue
             if xx in (0, W - 1) or yy in (0, H - 1):
                 L.set(xx, yy, EDGE)
-            elif FIELD and yy < 22:   # pixel-gradient wash along the top, continued by the cards
+            elif FIELD and not CHIPS and yy < 22:   # pixel-gradient wash along the top, continued by the cards
                 L.set(xx, yy, hmix(BG, field.stepped(field.stack_t(xx, yy, W, H), xx, yy), k * (0.10 * (1 - yy / 22) ** 1.5 + 0.02)))
             else:
                 L.set(xx, yy, BG)
@@ -74,7 +74,7 @@ def render(show_unconfirmed=True, theme='dark'):
         draw_text(L, 20, y0 + 4, cat, acc, font='5', spacing=0)
         for it, x, ry, w in chips:
             if FIELD:
-                ctint = field.flat(field.stack_t(x + w / 2, ry + 7, W, H))
+                ctint = CHIPS or field.flat(field.stack_t(x + w / 2, ry + 7, W, H))
                 cacc = hmix(ctint, INK, T['deepen'])
             for yy in range(ry, ry + 15):
                 for xx in range(x, x + w):

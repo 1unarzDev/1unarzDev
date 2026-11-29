@@ -271,7 +271,7 @@ def render(phase, cal):
             wdt = prnd.uniform(6, 16)
             polys.append('<polygon points="%g,0 %g,0 %g,%d %g,%d"/>' % (x0, x0 + wdt, x0 + wdt + 40, 120, x0 + 34, 120))
         shafts = '<g fill="url(#shaft)" style="mix-blend-mode:screen" opacity="%g">%s</g>' % (
-            0.45 if phase == 'day' else 0.3, ''.join(polys))
+            (0.45 if phase == 'day' else 0.3) * deep_looks.LOOKS[deep_looks.LOOK].get('shafts', 1.0), ''.join(polys))
     motes = [Layer(), Layer(), Layer()]
     for k in range(70 if night else 22):
         x, y = prnd.randrange(W), prnd.randrange(16, 96)
@@ -472,6 +472,7 @@ def render(phase, cal):
     lp = cal.get('last_push', {})
     total = sum(totals)
     lab_c, val_c = '#7df9ff', hmix(DEEP[phase][0], '#ffffff', .85)
+    lab_r = deep_looks.LOOKS[deep_looks.LOOK].get('hud_r', lab_c)   # right-hand labels
     dim_c = hmix(DEEP[phase][0], '#ffffff', .5)
     sh_c = hmix(DEEP[phase][-1], '#000000', .5)
     hud = Layer()
@@ -479,7 +480,7 @@ def render(phase, cal):
     pixel_text(hud, 'Last push \u00b7 %s \u00b7 %s' % (lp.get('repo', '').split('/')[-1], lp.get('when', '')),
                INTER, 10, 7, 16, val_c, tracking=0.5, shadow=sh_c)
     _, tw_ = text_cells('THIS YEAR', '5', spacing=2)
-    draw_text(hud, W - 7 - tw_, 5, 'THIS YEAR', lab_c, font='5', spacing=2)
+    draw_text(hud, W - 7 - tw_, 5, 'THIS YEAR', lab_r, font='5', spacing=2)
     pixel_text(hud, '%s commits \u00b7 best week %d' % (format(total, ','), max(totals)),
                INTER, 10, W - 7, 16, val_c, align='right', tracking=0.5, shadow=sh_c)
     streak, busiest = cal_stats(weeks)
@@ -488,7 +489,7 @@ def render(phase, cal):
         _, lw = text_cells(txt + ' ', '5', spacing=2)
         _, vw = text_cells(val, '5', spacing=2)
         x0 = W - 7 - lw - vw if right else 7
-        draw_text(hud, x0, H - 11, txt, lab_c, font='5', spacing=2, shadow=sh_c)
+        draw_text(hud, x0, H - 11, txt, lab_r if right else lab_c, font='5', spacing=2, shadow=sh_c)
         draw_text(hud, x0 + lw, H - 11, val, val_c, font='5', spacing=2, shadow=sh_c)
     hud_svg = '<rect x="0" y="0" width="%d" height="26" fill="url(#hudfade)"/>' % W + hud.svg()
 

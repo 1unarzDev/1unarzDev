@@ -32,7 +32,8 @@ def render_deep():
 
 
 def render_all():
-    import hero2, title, footer, cards, stack
+    import hero2, title, footer, cards, stack, schemes
+    schemes.apply_live()
     import hanko  # noqa: F401  (renders on import)
     title.main()
     footer.main()

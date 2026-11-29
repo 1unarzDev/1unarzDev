@@ -33,9 +33,20 @@ EXTRA = {
     'kasumi': dict(chips='#b39aa4', base={'dark': dict(bg='#131217', edge='#2e2932'), 'light': dict(bg='#f8f6f7', edge='#e2d9dd')}),
     'kinran': dict(chips='#b39aa4', base={'dark': dict(bg='#141016', edge='#382c35'), 'light': dict(bg='#fbf8f4', edge='#e8ddd0')}),
 }
+MOON, BLOSSOM_SOFT, NEUTRAL = '#9fd6d2', '#f2b3c6', '#a3adbf'
+SCHEMES['quiet-moon'] = {k: MOON for k in SCHEMES['mono']}
+SCHEMES['quiet-bloom'] = {k: BLOSSOM_SOFT for k in SCHEMES['mono']}
+SCHEMES['quiet-tide'] = dict(SCHEMES['spectrum'])
+SCHEMES['quiet-mist'] = dict(lang='#d9c9a0', nav='#9fd0b8', sim='#9fd0d6', learn='#b9b0d8', control='#d8b0a0',
+                             infra='#a8bcd8', web='#b8d0a8', design='#e0b4c4')
+EXTRA.update({
+    'quiet-moon': dict(chips=NEUTRAL), 'quiet-bloom': dict(chips=NEUTRAL), 'quiet-mist': dict(chips=NEUTRAL),
+    'quiet-tide': dict(chips=NEUTRAL, field=True, stops=[MOON, '#a8c8dc', '#b8bcdc', '#d8b6d0', BLOSSOM_SOFT]),
+})
 import copy, field
 _BASE = (copy.deepcopy(cards.THEMES), copy.deepcopy(stack.THEMES), list(field.STOPS))
-SCHEME = 'spectrum'
+SCHEME = 'quiet-tide'   # live scheme for the skills panel and cards
+MOTIF = 'grand'         # live card motif (motif.py)
 
 
 def apply(name):
@@ -62,6 +73,11 @@ def render_to(out):
             i = cards.CARDS.index(c)
             open('%s/card-%s%s.svg' % (out, c['key'], sfx), 'w').write(cards.render(c, theme, (i % 3, i // 3)))
         open('%s/stack%s.svg' % (out, sfx), 'w').write(stack.render(theme=theme))
+
+
+def apply_live():
+    apply(SCHEME)
+    cards.MOTIF = MOTIF
 
 
 if __name__ == '__main__':

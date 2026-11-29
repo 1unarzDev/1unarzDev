@@ -179,7 +179,7 @@ def render(card, theme='dark', pos=(0, 0)):
             if edge:
                 c = EDGE
             elif y < 30:
-                c = hmix(BG, px(x, y), k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
+                c = hmix(BG, CHIPS or px(x, y), k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
             else:
                 c = BG
             L.set(x, y, c)
@@ -196,7 +196,7 @@ def render(card, theme='dark', pos=(0, 0)):
     # icon tile
     for y in range(7, 25):
         for x in range(7, 25):
-            L.set(x, y, hmix(BG, tint, .14 * k))
+            L.set(x, y, hmix(BG, CHIPS or tint, .14 * k))
     for j, row in enumerate(ICONS[card['key']]):
         for i, ch in enumerate(row):
             if ch in '#-~':
@@ -239,7 +239,7 @@ def render(card, theme='dark', pos=(0, 0)):
         wtxt = int(ImageFont.truetype(SMALL, 8).getlength(name) + 0.2 * len(name)) + 8
         if x + wtxt > W - 7:
             x, y = 8, y + 13
-        cc = at(x + wtxt // 2, y + 5) if FIELD else ctint
+        cc = CHIPS or (at(x + wtxt // 2, y + 5) if FIELD else ctint)
         cc_acc = deep(cc)
         for yy in range(y, y + 11):
             for xx in range(x, x + wtxt):
