@@ -33,6 +33,9 @@ REAL = {
 }
 
 
+PALETTE = 'sakura'  # chosen in the preview; see REAL for the alternatives
+
+
 def text_mask(segments, size, tracking=0.6):
     font = ImageFont.truetype(fonts.BLACK(), size)
     total = sum(font.getlength(s) for s, _ in segments) + tracking * sum(len(s) for s, _ in segments)
@@ -137,7 +140,8 @@ def render(theme, palette='classic'):
 
 def main():
     for th in THEMES:
-        open('../assets/title-%s.svg' % th, 'w').write(render(th))
+        svg = render(th, PALETTE)
+        open('../assets/title-%s.svg' % th, 'w').write(svg)
 
 
 if __name__ == '__main__':
