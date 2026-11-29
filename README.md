@@ -11,6 +11,12 @@
   </picture>
 </p>
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/clock-dark.svg">
+    <img src="assets/clock-light.svg" width="88%" alt="The current hour in Arlington, TX, updated hourly.">
+  </picture>
+</p>
+<p align="center">
   <a href="https://liambray.dev"><b>liambray.dev</b></a> &nbsp;·&nbsp;
   <a href="https://linkedin.com/in/liam-brayy">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:liambray_@outlook.com">Email</a>
@@ -29,7 +35,7 @@ I build robots that learn in simulation and hold up in the real world. I created
 </p>
 
 <p align="center">
-  <img src="assets/deep.svg" width="100%" alt="Underwater pixel scene: a BlueROV2 scans a seabed built from my GitHub contributions. Each glowing stone is a day of commits; the readout shows my current streak and busiest weekday.">
+  <img src="assets/deep.svg" width="100%" alt="Underwater pixel scene: a BlueROV2 scans a seabed built from my GitHub contributions. Each glowing stone is a day of commits; the readout shows my current streak, busiest weekday, and the hour in Arlington on a 24-hour dial.">
 </p>
 
 <p align="center">

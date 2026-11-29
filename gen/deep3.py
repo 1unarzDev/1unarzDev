@@ -72,6 +72,43 @@ def load_calendar(path='../data/contrib.json'):
             'last_push': {'repo': '1unarzDev/astro_dock', 'when': '2 days ago'}}
 
 
+CLOCK = True       # a 24 h dial with Arlington time in the top HUD (stamped at render, hourly)
+NOW = None         # override for previews/tests: a datetime in America/Chicago
+
+
+def local_now():
+    from zoneinfo import ZoneInfo
+    return NOW or dt.datetime.now(ZoneInfo('America/Chicago'))
+
+
+def clock_hud(hud, phase, lab_c, lab_r, val_c, sh_c, font):
+    """Bottom-centre HUD, between STREAK and BUSIEST: a small pixel 24 h dial (midnight at the bottom,
+    noon at the top, daylight arc lit, sun or moon on the hand) and 'ARLINGTON 2 PM CST'.
+    The Action re-renders hourly, so the hour is the honest resolution."""
+    now = local_now()
+    hour = now.hour + now.minute / 60
+    val = now.strftime('%-I %p ') + (now.tzname() or 'CT')
+    _, lw = text_cells('ARLINGTON ', '5', spacing=2)
+    _, vw = text_cells(val, '5', spacing=2)
+    R = 5
+    total = 2 * R + 5 + lw + vw
+    cx = W // 2 - total // 2 + R
+    cy = H - 9
+    mid = hmix(lab_c, lab_r, .5)
+    day = hmix(lab_r, '#fff1c8', .55)
+    for k in range(36):
+        a = k / 36 * 2 * math.pi
+        h = k / 36 * 24
+        hud.set(cx + round(R * math.sin(a)), cy + round(R * math.cos(a)), day if 6 <= h < 19 else hmix(mid, '#000000', .4))
+    a = hour / 24 * 2 * math.pi
+    for t in range(0, R - 1):
+        hud.set(cx + round(t * math.sin(a)), cy + round(t * math.cos(a)), val_c)
+    hud.set(cx + round((R - 1) * math.sin(a)), cy + round((R - 1) * math.cos(a)), '#fff1c8' if 6 <= hour < 19 else '#cfe0ff')
+    x0 = cx + R + 5
+    draw_text(hud, x0, H - 11, 'ARLINGTON', mid, font='5', spacing=2, shadow=sh_c)
+    draw_text(hud, x0 + lw, H - 11, val, val_c, font='5', spacing=2, shadow=sh_c)
+
+
 def cal_stats(weeks, today=None):
     """Current daily streak (alive if today or yesterday had commits) and the busiest weekday."""
     from zoneinfo import ZoneInfo
@@ -483,6 +520,8 @@ def render(phase, cal):
     draw_text(hud, W - 7 - tw_, 5, 'THIS YEAR', lab_r, font='5', spacing=2)
     pixel_text(hud, '%s commits \u00b7 best week %d' % (format(total, ','), max(totals)),
                INTER, 10, W - 7, 16, val_c, align='right', tracking=0.5, shadow=sh_c)
+    if CLOCK:
+        clock_hud(hud, phase, lab_c, lab_r, val_c, sh_c, INTER)
     streak, busiest = cal_stats(weeks)
     for txt, val, right in (('STREAK', '%d DAY%s' % (streak, '' if streak == 1 else 'S'), False),
                             ('BUSIEST', busiest, True)):
