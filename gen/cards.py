@@ -148,12 +148,28 @@ THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', dim='#8f9ab0
           'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', dim='#59636e', deepen=0.5, wash=1.8, hi='#1f2328', shadow=None)}
 
 
-def render(card, theme='dark'):
+MOTIF = None   # 'sakura' | 'seigaiha' | 'shippo' (motif.py), painted across the card grid
+FIELD = False  # True: colour by position in the shared gradient (field.py) instead of per card
+CHIPS = None  # a neutral hex for washes and chips, keeping the accent on icon and labels (schemes.py)
+
+
+def render(card, theme='dark', pos=(0, 0)):
     T = THEMES[theme]
     BG, EDGE, INK, DIM, k = T['bg'], T['edge'], T['ink'], T['dim'], T['wash']
     L = Layer()
     tint = card['accent']                       # pastel: fills and washes
     acc = hmix(tint, INK, T['deepen'])          # strong: icon, labels, chip edges
+    ctint = CHIPS or tint
+    cacc = hmix(ctint, INK, T['deepen'])
+    import field
+    deep = lambda c: hmix(c, INK, T['deepen'])
+    if FIELD:   # position-aware colours: px() dithered for washes, at() flat for marks
+        px = lambda x, y: field.stepped(field.card_t(pos[0], pos[1], x, y, W, H), x + pos[0] * W, y)
+        at = lambda x, y: field.flat(field.card_t(pos[0], pos[1], x, y, W, H))
+    else:
+        px = at = lambda x, y: ctint
+    tint = at(16, 16) if FIELD else tint
+    acc = deep(tint)
     # panel with notched corners and a soft accent wash at the top
     for y in range(H):
         for x in range(W):
@@ -163,12 +179,20 @@ def render(card, theme='dark'):
             if edge:
                 c = EDGE
             elif y < 30:
-                c = hmix(BG, tint, k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
+                c = hmix(BG, px(x, y), k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
             else:
                 c = BG
             L.set(x, y, c)
     for x in range(2, W - 2):
-        L.set(x, 1, hmix(EDGE, acc, .5))
+        L.set(x, 1, hmix(EDGE, deep(px(x, 1)), .5))
+    if MOTIF:
+        import motif
+        from PIL import ImageFont
+        f10 = ImageFont.truetype(INTER, 10)
+        words = card['title'].split()
+        first = card['title'] if len(card['title']) <= 15 else ' '.join(words[:-1])
+        title_end = 30 + int(f10.getlength(first) + 0.4 * len(first))
+        motif.paint(L, MOTIF, pos[0], pos[1], W, H, BG, lambda x, y: px(x, y) if FIELD else tint, theme, title_end)
     # icon tile
     for y in range(7, 25):
         for x in range(7, 25):
@@ -208,21 +232,23 @@ def render(card, theme='dark'):
     # divider + "shipped in" chips
     for x in range(8, W - 8, 2):
         L.set(x, 74, EDGE)
-    draw_text(L, 8, 79, 'USED IN', acc, font='3', spacing=1)
+    draw_text(L, 8, 79, 'USED IN', deep(at(8, 79)), font='3', spacing=1)
     x, y = 8, 88
     for name in card['ships']:
         from PIL import ImageFont
         wtxt = int(ImageFont.truetype(SMALL, 8).getlength(name) + 0.2 * len(name)) + 8
         if x + wtxt > W - 7:
             x, y = 8, y + 13
+        cc = at(x + wtxt // 2, y + 5) if FIELD else ctint
+        cc_acc = deep(cc)
         for yy in range(y, y + 11):
             for xx in range(x, x + wtxt):
                 corner = (xx in (x, x + wtxt - 1)) and (yy in (y, y + 10))
                 if corner:
                     continue
                 edge = xx in (x, x + wtxt - 1) or yy in (y, y + 10)
-                L.set(xx, yy, hmix(BG, acc, .55) if edge else hmix(BG, tint, .12 * k))
-        pixel_text(L, name, SMALL, 8, x + 4, y + 2, hmix(INK, acc, .25), tracking=0.2)
+                L.set(xx, yy, hmix(BG, cc_acc, .55) if edge else hmix(BG, cc, .12 * k))
+        pixel_text(L, name, SMALL, 8, x + 4, y + 2, hmix(INK, cc_acc, .25), tracking=0.2)
         x += wtxt + 4
     return svg_doc(W, H, L.svg(), title='%s: %s. Shipped in %s.' % (card['title'], card['tools'], ', '.join(card['ships'])))
 
@@ -230,7 +256,7 @@ def render(card, theme='dark'):
 def main():
     for c in CARDS:
         for theme in THEMES:
-            svg = render(c, theme)  # render before open(): a failed render must not truncate the asset
+            svg = render(c, theme, (CARDS.index(c) % 3, CARDS.index(c) // 3))  # render before open(): a failed render must not truncate the asset
             suffix = '' if theme == 'dark' else '-light'
             open('../assets/card-%s%s.svg' % (c['key'], suffix), 'w').write(svg)
 

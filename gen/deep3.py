@@ -116,7 +116,9 @@ def render(phase, cal):
     lvl = levels(weeks)
 
     # water
-    img = ramp(DEEP[phase], band((yy / H) ** 0.9, 18, b))
+    import deep_looks
+    deep_looks.apply_palette(__import__('deep3'), deep_looks.LOOK)
+    img = ramp(DEEP[phase], band((yy / H) ** 0.9, deep_looks.LOOKS[deep_looks.LOOK].get('bands', 18), b))
     c = fbm(H, W, [(3, 10), (2, 4)], 5)
     caus = (np.abs(c - 0.5) < 0.02) & (yy > 14) & (yy < 28) & (rng.random((H, W)) < 0.5 * (1 - (yy - 14) / 14))
     img[caus] = mix(img[caus], hexa(P['wind']), 0.3)
@@ -191,8 +193,9 @@ def render(phase, cal):
     plants = []
     life = Layer()
     prr = random.Random(9)
-    kelp_pal = [L(c) for c in ('#4a3c1c', '#6e5a28', '#93783a', '#b89a52')]
-    grass_pal = [L(c) for c in ('#2e4a2a', '#4a6e36', '#6e9048')]
+    _lk = deep_looks.LOOKS[deep_looks.LOOK]
+    kelp_pal = [L(c) for c in _lk.get('kelp', ('#4a3c1c', '#6e5a28', '#93783a', '#b89a52'))]
+    grass_pal = [L(c) for c in _lk.get('grass', ('#2e4a2a', '#4a6e36', '#6e9048'))]
     rock_pal = [L(c) for c in ('#2c2c34', '#4a4a54', '#6e6e7a')]
 
     def sway(layer, x0, y0, amp, dur, delay):
@@ -489,13 +492,14 @@ def render(phase, cal):
         draw_text(hud, x0 + lw, H - 11, val, val_c, font='5', spacing=2, shadow=sh_c)
     hud_svg = '<rect x="0" y="0" width="%d" height="26" fill="url(#hudfade)"/>' % W + hud.svg()
 
+    look_svg = deep_looks.extras(deep_looks.LOOK, phase, W, H, top, totals, step, DEEP[phase][1], css)
     bloom_src = png_uri(ecol, alpha=emis)
     bloom = ('<image width="%d" height="%d" href="%s" filter="url(#b1)" style="mix-blend-mode:screen" opacity="%g"/>'
              '<image width="%d" height="%d" href="%s" filter="url(#b2)" style="mix-blend-mode:screen" opacity="%g"/>'
              ) % (W, H, bloom_src, 0.9 if night else 0.6, W, H, bloom_src, 0.7 if night else 0.4)
     body = ('<image width="%d" height="%d" href="%s" style="image-rendering:pixelated"/>' % (W, H, png_uri(img)) +
             shafts + ''.join(fish) + ''.join(m.svg('class="m%d"' % i) for i, m in enumerate(motes)) +
-            ''.join(plants) + life.svg() + bloom +
+            ''.join(plants) + life.svg() + look_svg + bloom +
             swath_svg +
             '<g clip-path="url(#wc)"><g>%s<g class="sb">%s</g></g></g>' % (sub_motion, cone) +
             '<g>' + sub_motion + '<g class="sb">%s%s%s%s%s%s%s%s%s%s</g></g>' % (
@@ -511,8 +515,9 @@ def render(phase, cal):
             '<stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>'
             '<radialGradient id="vig" cx=".5" cy=".35" r=".85"><stop offset=".6" stop-color="#000" stop-opacity="0"/>'
             '<stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>')
-    return svg_doc(W, H, body, style=''.join(css), defs=defs, corner=CORNER,
+    doc = svg_doc(W, H, body, style=''.join(css), defs=defs, corner=CORNER,
                    title='My GitHub contributions as a seabed, scanned by a BlueROV2')
+    return deep_looks.recolor(deep_looks.LOOK, doc)
 
 
 if __name__ == '__main__':

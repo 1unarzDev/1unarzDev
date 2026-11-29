@@ -15,8 +15,8 @@ BOAT = Sprite([
     "........................d.......N........d....cCCyc",
     "...........bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdd",
     "...........bBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBb",
-    "...........bBBoooBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBb.kkk",
-    "...........bBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBbkd",
+    "...........bBBmmmBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBb.kkk",
+    "...........bttttttttttttttttttttttttttttttttttttbkd",
     "........gggggggggggggggggggggggggggggggggggggggggggg",
     ".........d.....d.....................d.....d",
     "........d.......d...................d.......d",
@@ -27,7 +27,8 @@ BOAT = Sprite([
     "wooooooooooooooooooooooooooooooooooooooooooooooooooooow",
     ".gggggggggggggggggggggggggggggggggggggggggggggggggggggg",
     "...gggggggggggggggggggggggggggggggggggggggggggggggggg",
-], {'k': '#1c1f26', 'd': '#4a5160', 'D': '#6b7385', 'g': '#9aa3b2', 'w': '#eef1f5', 'o': '#ff7a2f',
+], {'k': '#1c1f26', 'd': '#4a5160', 'D': '#6b7385', 'g': '#9aa3b2', 'w': '#eef1f5', 'o': '#3f6aa8',
+    'm': '#eef1f5', 't': '#3f6aa8',  # m: tag on the electronics box, t: the box's bottom trim
     'b': '#2d4a7a', 'B': '#3f6aa8', 'y': '#ffe066', 'c': '#20242c', 'C': '#5a6478',
     'R': '#ff4040', 'Y': '#ffcf33', 'N': '#3bff7a'}, emissive='yRYN')
 

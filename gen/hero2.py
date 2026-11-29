@@ -61,8 +61,51 @@ SIM_BG, GRID = '#0a1020', '#14284a'
 ENV, WLINE, ROBOT, RFILL = '#3ddc97', '#3a7bff', '#6ef6ff', '#16475a'
 LIDAR, BOX_R, BOX_G, BOX_Y = '#ffe36e', '#ff5d73', '#4dff9a', '#ffd84a'
 AX_X, AX_Y = '#ff4d4d', '#4dff6a'
+AX_O, PEAK, CONTOUR, WCONT, CLOCK = '#5a8cff', '#2a8f6a', '#1f6a55', '#1d3c78', '#4aa8c0'
 
 FUJI = (268, 38)
+# CRANE sim-view palettes. 'neon' is the original; the others are minimalist Japanese treatments.
+SIM_THEMES = {
+    'neon': dict(SIM_BG='#0a1020', GRID='#14284a', ENV='#3ddc97', WLINE='#3a7bff', ROBOT='#6ef6ff', RFILL='#16475a',
+                 LIDAR='#ffe36e', BOX_R='#ff5d73', BOX_G='#4dff9a', BOX_Y='#ffd84a', AX_X='#ff4d4d', AX_Y='#4dff6a',
+                 AX_O='#5a8cff', PEAK='#2a8f6a', CONTOUR='#1f6a55', WCONT='#1d3c78', CLOCK='#4aa8c0'),
+    # sumi-e: ink on washi paper; vermilion (shu) only for what the robot detects
+    'sumi': dict(SIM_BG='#efe7d6', GRID='#e4dac5', ENV='#3a3734', WLINE='#7d8796', ROBOT='#1f3550', RFILL='#d9cfbb',
+                 LIDAR='#b3a891', BOX_R='#c8402c', BOX_G='#c8402c', BOX_Y='#c8402c', AX_X='#c8402c', AX_Y='#3a3734',
+                 AX_O='#1f3550', PEAK='#6b665e', CONTOUR='#cfc4ae', WCONT='#c9cbcc', CLOCK='#8a8276'),
+    # aizome: indigo-dyed cloth with sashiko-white stitching and a little persimmon
+    'aizome': dict(SIM_BG='#16223a', GRID='#1d2c4a', ENV='#d9d2c0', WLINE='#6f86b8', ROBOT='#f1ead9', RFILL='#26385c',
+                   LIDAR='#8ea0c8', BOX_R='#e07a4f', BOX_G='#d9d2c0', BOX_Y='#e0b45a', AX_X='#e07a4f', AX_Y='#d9d2c0',
+                   AX_O='#f1ead9', PEAK='#a9b4cc', CONTOUR='#2c3e62', WCONT='#2a3c66', CLOCK='#8ea0c8'),
+    # kintsugi: charcoal lacquer with gold seams
+    'kintsugi': dict(SIM_BG='#141416', GRID='#1c1c20', ENV='#c9a45a', WLINE='#7a6a48', ROBOT='#f0d79a', RFILL='#2a2620',
+                     LIDAR='#8a7a58', BOX_R='#d8604a', BOX_G='#c9a45a', BOX_Y='#f0d79a', AX_X='#d8604a', AX_Y='#c9a45a',
+                     AX_O='#f0d79a', PEAK='#9a8048', CONTOUR='#2e2a22', WCONT='#2a2620', CLOCK='#8a7a58'),
+}
+SIM_THEME = 'neon'
+
+
+# RoboBoat livery: o = hull stripe, m = tag on the electronics box, t = the box's bottom trim
+BOAT_LIVERIES = {
+    'classic': dict(o='#ff7a2f', m='#ff7a2f', t='#3f6aa8'),   # orange stripe under a navy box
+    'navy': dict(o='#3f6aa8', m='#eef1f5', t='#3f6aa8'),      # stripe in the box's navy, white tag
+    'trim': dict(o='#ff7a2f', m='#ff7a2f', t='#ff7a2f'),      # orange stripe echoed by an orange box trim
+    'ink': dict(o='#2d4a7a', m='#ff7a2f', t='#2d4a7a'),       # dark navy stripe and trim, one orange tag
+}
+
+
+def set_livery(name):
+    BOAT.pal.update(BOAT_LIVERIES[name])
+
+
+def set_sim_theme(name):
+    """Rebind the sim-view colour globals (and the buoy box colours) to one of SIM_THEMES."""
+    global BUOYS, SIM_THEME
+    globals().update(SIM_THEMES[name])
+    SIM_THEME = name
+    BUOYS = [(spr, x, y, {'RED': BOX_R, 'GRN': BOX_G, 'OBS': BOX_Y}[lab], lab) for spr, x, y, _, lab in BUOYS]
+
+
 BOAT_XY = (116, 137)          # waterline at y=158
 DRONES = [(64, 50, 0.0), (196, 72, 0.7)]
 BUOYS = [(BUOY_R, 84, 146, BOX_R, 'RED'), (BUOY_G, 100, 166, BOX_G, 'GRN'),
@@ -583,7 +626,7 @@ def sprite_layer(spr, x, y, L, P, refl=False, wl=None):
 
 def sim_static(ids):
     s = Layer()
-    cls = {1: '#2a8f6a', 2: ENV, 3: ENV, 4: ENV, 5: ROBOT, 6: ROBOT, 7: '#2a8f6a'}
+    cls = {1: PEAK, 2: ENV, 3: ENV, 4: ENV, 5: ROBOT, 6: ROBOT, 7: PEAK}
     h, w = ids.shape
     for y in range(h):
         for x in range(w):
@@ -604,11 +647,11 @@ def sim_static(ids):
     for y in range(FUJI[1] + 6, HZ, 7):
         for x in range(W):
             if ids[y, x] in (1, 2) and (x + y) % 2 == 0:
-                s.set(x, y, '#1f6a55')
+                s.set(x, y, CONTOUR)
     for y in (128, 136, 146, 158, 172, 188):
         for x in range(0, W, 3 + (y - HZ) // 20):
             if ids[y, x] == 8:
-                s.set(x, y, '#1d3c78')
+                s.set(x, y, WCONT)
     return s
 
 
@@ -634,7 +677,7 @@ def sim_overlay():
         for k in range(7):
             o.set(x + k, y, AX_X)
             o.set(x, y - k, AX_Y)
-        o.set(x, y, '#5a8cff')
+        o.set(x, y, AX_O)
         draw_text(o, x + 2, y + 2, name, ROBOT, font='3')
     axes(bx + 28, by + 16, 'BASE_LINK')
     for i, (x, y, _) in enumerate(DRONES):
@@ -643,7 +686,7 @@ def sim_overlay():
     axes(352, 99, '')
     draw_text(o, 368, 8, 'CRANE', ROBOT, font='5', scale=2)
     draw_text(o, 368, 25, 'SIM  60 HZ', ROBOT, font='3')
-    draw_text(o, 368, 32, 'T+ 0412.880', '#4aa8c0', font='3')
+    draw_text(o, 368, 32, 'T+ 0412.880', CLOCK, font='3')
     for (cx, cy, dx, dy) in ((2, 2, 1, 1), (W - 3, 2, -1, 1), (2, H - 3, 1, -1), (W - 3, H - 3, -1, -1)):
         for k in range(7):
             o.set(cx + k * dx, cy, ROBOT)
@@ -651,7 +694,7 @@ def sim_overlay():
     return o
 
 
-def render(phase, variant='dither', style='wire'):
+def render(phase, variant='dither', style='wire', sim_only=False):
     S = paint(phase)
     S['P'] = PH[phase]
     P, L, img = S['P'], S['L'], S['img']
@@ -779,6 +822,8 @@ def render(phase, variant='dither', style='wire'):
             W=W, H=H, HZ=HZ, BOAT=BOAT, DRONE=DRONE, ROTOR_A=ROTOR_A, BOAT_XY=BOAT_XY, DRONES=DRONES, BUOYS=BUOYS,
             STATIC_ROBOTS=((ROVER2_A, 344, 92), (ROVER2_B, 364, 92), (ARM, 369, 81), (LAMP, 247, PIER_Y - 14))))
 
+    if sim_only:
+        return svg_doc(W, H, sim, corner=CORNER)
     css += [
         '@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(1px)}}.bob{animation:bob 1.8s step-end infinite}',
         '@keyframes hov{0%{transform:translateY(0)}50%{transform:translateY(-1px)}}.hov{animation:hov 1.2s step-end infinite}',
