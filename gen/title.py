@@ -24,7 +24,7 @@ THEMES = {
 # phase palettes take their colours from the hero sky of the same time of day.
 REAL = {
     'classic': (None, None),
-    'sakura': (['#fff4dc', '#ffcfb4', '#ff9ec0', '#e870a8'], ['#f08a5a', '#ea6f86', '#d4568e', '#a8407e']),
+    'sakura': (['#fff4dc', '#ffcfb4', '#ff9ec0', '#e870a8'], ['#f6a07a', '#f2889e', '#e679a8', '#cf6ca2']),
     'gold': (['#fff7c8', '#ffd27a', '#ffa858', '#ff7a4a'], ['#e8a020', '#e88a2a', '#e06a2a', '#c04a2a']),
     'dawn': (['#ffe6b8', '#ffc8a0', '#eea0a8', '#b880b8'], ['#e88a5a', '#d8707a', '#b45e8e', '#7e4e98']),
     'day': (['#fffbe0', '#ffe08a', '#ffbe5a', '#f0943a'], ['#e8a018', '#e48a1e', '#d8701e', '#b85418']),

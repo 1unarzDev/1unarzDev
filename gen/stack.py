@@ -9,7 +9,7 @@ import field
 W = 440
 FONT = fonts.SEMI()
 THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', deepen=0.0, wash=1.0),
-          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', deepen=0.45, wash=1.8)}
+          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', deepen=0.28, wash=1.8)}
 
 # Tools I use, grouped like the resume; row colours match the skill cards below (which list methods).
 STACK = [

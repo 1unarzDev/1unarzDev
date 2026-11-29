@@ -82,7 +82,13 @@ SIM_THEMES = {
                      LIDAR='#8a7a58', BOX_R='#d8604a', BOX_G='#c9a45a', BOX_Y='#f0d79a', AX_X='#d8604a', AX_Y='#c9a45a',
                      AX_O='#f0d79a', PEAK='#9a8048', CONTOUR='#2e2a22', WCONT='#2a2620', CLOCK='#8a7a58'),
 }
+# tide: matched to the seabed and the quiet-tide cards: seabed navy, aqua linework, blossom detections
+SIM_THEMES['tide'] = dict(SIM_BG='#10223c', GRID='#16304f', ENV='#9fd6d2', WLINE='#5f8fb8', ROBOT='#eafcf8', RFILL='#1d3a5a',
+                          LIDAR='#6fbcb6', BOX_R='#f2b3c6', BOX_G='#9fd6d2', BOX_Y='#f2b3c6', AX_X='#f2b3c6', AX_Y='#9fd6d2',
+                          AX_O='#eafcf8', PEAK='#7fb8b4', CONTOUR='#1c3756', WCONT='#1a3658', CLOCK='#6fbcb6')
 SIM_THEME = 'neon'
+GRADE = 0.3
+LIVE_SIM = 'tide'   # sensor-view palette used for the published hero   # 0..1: a navy grade over the lower lake that ties it to the seabed scene
 
 
 # RoboBoat livery: o = hull stripe, m = tag on the electronics box, t = the box's bottom trim
@@ -695,6 +701,8 @@ def sim_overlay():
 
 
 def render(phase, variant='dither', style='wire', sim_only=False):
+    if SIM_THEME == 'neon' and LIVE_SIM != 'neon':
+        set_sim_theme(LIVE_SIM)
     S = paint(phase)
     S['P'] = PH[phase]
     P, L, img = S['P'], S['L'], S['img']
@@ -797,6 +805,8 @@ def render(phase, variant='dither', style='wire', sim_only=False):
     wash = ('<rect width="%d" height="%d" fill="url(#wash)" style="mix-blend-mode:screen" opacity="%g"/>'
             '<rect width="%d" height="%d" fill="url(#vig)"/>') % (W, H, P['wash'], W, H)
     real = base + ''.join(anim) + runner + bloom + led_bloom + wash
+    if GRADE:
+        real += '<rect width="%d" height="%d" fill="url(#grade)"/>' % (W, H)
 
     # ---------- sim layers
     st = sim_static(S['ids'])
@@ -843,9 +853,11 @@ def render(phase, variant='dither', style='wire', sim_only=False):
             '<stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>'
             '<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">'
             '<path d="M10 .5H.5V10" stroke="%s"/></pattern>'
+            '<linearGradient id="grade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#0d1c34" stop-opacity="0"/>'
+            '<stop offset="1" stop-color="#0d1c34" stop-opacity="%g"/></linearGradient>'
             '<clipPath id="realclip"><rect x="0" y="0" width="%d" height="%d">'
             '<animate attributeName="width" values="%s" keyTimes="%s" dur="%s" repeatCount="indefinite"/>'
-            '</rect></clipPath>') % (lx, ly, 260, P['glow'], P['glow'], P['glow'], GRID, W, H, sweep_vals, kt, dur)
+            '</rect></clipPath>') % (lx, ly, 260, P['glow'], P['glow'], P['glow'], GRID, GRADE, W, H, sweep_vals, kt, dur)
     scan = ('<g opacity="0"><animateTransform attributeName="transform" type="translate" values="%s" keyTimes="%s" '
             'dur="%s" repeatCount="indefinite"/>'
             '<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.515;0.52;0.895;0.90;1" dur="%s" repeatCount="indefinite"/>'

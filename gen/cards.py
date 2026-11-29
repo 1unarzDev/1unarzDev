@@ -145,7 +145,7 @@ CARDS = [
 
 # dark mirrors GitHub's dark canvas; light uses GitHub's light greys, with accents deepened for contrast on white
 THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', dim='#8f9ab0', deepen=0.0, wash=1.0, hi='#ffffff', shadow='#05070b'),
-          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', dim='#59636e', deepen=0.5, wash=1.8, hi='#1f2328', shadow=None)}
+          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', dim='#59636e', deepen=0.28, wash=1.8, hi='#1f2328', shadow=None)}
 
 
 MOTIF = None   # 'sakura' | 'seigaiha' | 'shippo' (motif.py), painted across the card grid
