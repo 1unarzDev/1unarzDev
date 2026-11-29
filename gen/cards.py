@@ -143,12 +143,17 @@ CARDS = [
          ships=['Modular fleet', 'RoboSub'], href=GH + 'modular_robot_morphology_aware_navigation'),
 ]
 
-BG, EDGE, INK, DIM = '#10141d', '#2a3244', '#eef2f8', '#8f9ab0'
+# dark mirrors GitHub's dark canvas; light uses GitHub's light greys, with accents deepened for contrast on white
+THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', dim='#8f9ab0', deepen=0.0, wash=1.0, hi='#ffffff', shadow='#05070b'),
+          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', dim='#59636e', deepen=0.5, wash=1.8, hi='#1f2328', shadow=None)}
 
 
-def render(card):
+def render(card, theme='dark'):
+    T = THEMES[theme]
+    BG, EDGE, INK, DIM, k = T['bg'], T['edge'], T['ink'], T['dim'], T['wash']
     L = Layer()
-    acc = card['accent']
+    tint = card['accent']                       # pastel: fills and washes
+    acc = hmix(tint, INK, T['deepen'])          # strong: icon, labels, chip edges
     # panel with notched corners and a soft accent wash at the top
     for y in range(H):
         for x in range(W):
@@ -158,7 +163,7 @@ def render(card):
             if edge:
                 c = EDGE
             elif y < 30:
-                c = hmix(BG, acc, 0.10 * (1 - y / 30) ** 1.5 + 0.02)
+                c = hmix(BG, tint, k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
             else:
                 c = BG
             L.set(x, y, c)
@@ -167,13 +172,13 @@ def render(card):
     # icon tile
     for y in range(7, 25):
         for x in range(7, 25):
-            L.set(x, y, hmix(BG, acc, .14))
+            L.set(x, y, hmix(BG, tint, .14 * k))
     for j, row in enumerate(ICONS[card['key']]):
         for i, ch in enumerate(row):
             if ch in '#-~':
                 L.set(8 + i, 9 + j, acc if ch == '#' else hmix(acc, BG, .5))
             elif ch == 'o':
-                L.set(8 + i, 9 + j, '#ffffff')
+                L.set(8 + i, 9 + j, T['hi'])
     # title (wrap to two lines if needed)
     words, lines, cur = card['title'].split(), [], ''
     for wd in words:
@@ -186,7 +191,7 @@ def render(card):
     lines.append(cur)
     for k, ln in enumerate(lines[:2]):
         pixel_text(L, ln, INTER, 10, 30, 8 + k * 11 - (5 if len(lines) == 1 else 0) + (5 if len(lines) == 1 else 0),
-                   INK, tracking=0.4, shadow='#05070b')
+                   INK, tracking=0.4, shadow=T['shadow'])
     # tools, wrapped
     toks, tl, cur = card['tools'].split(' · '), [], ''
     for tk in toks:
@@ -216,7 +221,7 @@ def render(card):
                 if corner:
                     continue
                 edge = xx in (x, x + wtxt - 1) or yy in (y, y + 10)
-                L.set(xx, yy, hmix(BG, acc, .55) if edge else hmix(BG, acc, .12))
+                L.set(xx, yy, hmix(BG, acc, .55) if edge else hmix(BG, tint, .12 * k))
         pixel_text(L, name, SMALL, 8, x + 4, y + 2, hmix(INK, acc, .25), tracking=0.2)
         x += wtxt + 4
     return svg_doc(W, H, L.svg(), title='%s: %s. Shipped in %s.' % (card['title'], card['tools'], ', '.join(card['ships'])))
@@ -224,9 +229,10 @@ def render(card):
 
 def main():
     for c in CARDS:
-        svg = render(c)  # render before open(): a failed render must not truncate the asset
-        open('../assets/card-%s.svg' % c['key'], 'w').write(svg)
-
+        for theme in THEMES:
+            svg = render(c, theme)  # render before open(): a failed render must not truncate the asset
+            suffix = '' if theme == 'dark' else '-light'
+            open('../assets/card-%s%s.svg' % (c['key'], suffix), 'w').write(svg)
 
 if __name__ == '__main__':
     main()

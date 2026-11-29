@@ -7,7 +7,8 @@ from paint import pixel_text
 
 W = 440
 FONT = fonts.SEMI()
-BG, EDGE, INK = '#10141d', '#2a3244', '#eef2f8'
+THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', deepen=0.0, wash=1.0),
+          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', deepen=0.45, wash=1.8)}
 
 # Grounded in Liam's resumes and GitHub language stats (Nov 2026). JS is implied by TypeScript.
 STACK = [
@@ -16,7 +17,9 @@ STACK = [
 ]
 
 
-def render(show_unconfirmed=True):
+def render(show_unconfirmed=True, theme='dark'):
+    T = THEMES[theme]
+    BG, EDGE, INK, k = T['bg'], T['edge'], T['ink'], T['wash']
     font = ImageFont.truetype(FONT, 10)
     rows = []
     y = 10
@@ -39,7 +42,8 @@ def render(show_unconfirmed=True):
             if (xx in (0, W - 1) and yy in (0, 1, H - 2, H - 1)) or (yy in (0, H - 1) and xx in (0, 1, W - 2, W - 1)):
                 continue
             L.set(xx, yy, EDGE if (xx in (0, W - 1) or yy in (0, H - 1)) else BG)
-    for i, (cat, acc, y0, chips) in enumerate(rows):
+    for i, (cat, tint, y0, chips) in enumerate(rows):
+        acc = hmix(tint, INK, T['deepen'])
         if i:
             for xx in range(10, W - 10, 2):
                 L.set(xx, y0 - 6, EDGE)
@@ -53,14 +57,16 @@ def render(show_unconfirmed=True):
                     if (xx in (x, x + w - 1)) and (yy in (ry, ry + 14)):
                         continue
                     edge = xx in (x, x + w - 1) or yy in (ry, ry + 14)
-                    L.set(xx, yy, hmix(BG, acc, .5) if edge else hmix(BG, acc, .1 if yy > ry + 2 else .2))
+                    L.set(xx, yy, hmix(BG, acc, .5) if edge else hmix(BG, tint, k * (.1 if yy > ry + 2 else .2)))
             pixel_text(L, it, FONT, 10, x + 4, ry + 3, hmix(INK, acc, .15), tracking=0.2)
     alt = '; '.join('%s: %s' % (c.title(), ', '.join(i.rstrip('?') for i in its)) for c, _, its in STACK)
     return svg_doc(W, H, L.svg(), title='Tech stack. ' + alt)
 
 
 def main():
-    open('../assets/stack.svg', 'w').write(render())
+    for theme in THEMES:
+        svg = render(theme=theme)
+        open('../assets/stack%s.svg' % ('' if theme == 'dark' else '-light'), 'w').write(svg)
 
 
 if __name__ == '__main__':
