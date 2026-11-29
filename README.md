@@ -16,7 +16,7 @@
   <a href="mailto:liambray_@outlook.com">Email</a>
 </p>
 
-I build robots that learn in simulation and hold up in the real world. I created **[CRANE](https://github.com/1unarzDev/crane_sim)**, a simulator that runs one ROS 2 autonomy stack across boats, submarines, ground robots and drones, and tunes itself to the real machine from its own logs. I lead software for our **RoboBoat** and **RoboSub** teams. My research is on sim-to-real calibration, robot co-design and trustworthy robot AI, and I co-founded **Project Nebula**, a robotics-education nonprofit that mentors student teams.
+I build robots that learn in simulation and hold up in the real world. I created **[CRANE](https://github.com/1unarzDev/crane_sim)**, a simulator that runs one ROS 2 autonomy stack across boats, submarines, ground robots and drones, and tunes itself to the real machine from its own logs. I lead software for our **RoboBoat** and **RoboSub** teams. My research covers sim-to-real calibration, planning and optimization for large robot fleets and swarms, robot co-design, and trustworthy robot AI. I also co-founded **Project Nebula**, a robotics-education nonprofit that mentors student teams.
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack.svg"><img src="assets/stack-light.svg" width="97%" alt="Languages: Python, C#, C++, TypeScript, Java, HLSL/GLSL, LaTeX. Robotics: ROS 2, Nav2, Unity, Gazebo, ArduPilot, PX4, MAVLink, WPILib. ML/AI: PyTorch, OpenCV, NumPy, Hugging Face, vLLM, Ollama, MCP. Infra: Docker, Git, GitHub Actions, Linux, Cloudflare, pytest, Neovim. Web: Vue, React, Three.js, GSAP, Postgres. Hardware: Jetson Orin, ESP32, RP2040, KiCad, Onshape, Fusion 360."></picture>
