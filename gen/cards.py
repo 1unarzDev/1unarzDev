@@ -124,22 +124,22 @@ ICONS = {
 GH = 'https://github.com/1unarzDev/'
 CARDS = [
     dict(key='nav', title='Autonomy', accent='#4dffb0',
-         tools='ROS 2 · Nav2 · MPPI · behavior trees · dual-EKF · RTK GNSS · RTAB-Map SLAM · MAVROS / ArduPilot',
+         tools='MPPI · behavior trees · dual-EKF fusion · RTK GNSS · RTAB-Map SLAM · costmaps · watchdogs · geofencing',
          ships=['RoboBoat', 'RoboSub'], href='https://github.com/MHSeals/mhseals_nav'),
     dict(key='sim', title='Simulation', accent='#6ef6ff',
-         tools='Unity 6 · PhysX · Gazebo · Fossen hydrodynamics · 6-DoF drone dynamics · RK4 · Bayesian system ID',
+         tools='Fossen hydrodynamics · 6-DoF rotor dynamics · RK4 · Bayesian system ID · sim-in-the-loop · replay',
          ships=['CRANE', 'Co-design'], href=GH + 'crane_ml'),
     dict(key='learn', title='Vision & ML', accent='#c8a6ff',
-         tools='PyTorch · OpenCV · RL (PPO) · CNN detection · 3D tracking · conformal prediction · LLM evals · MCP',
+         tools='CNN detection · 3D tracking · RL (PPO) · stereo depth · conformal prediction · LLM evals · verifiers',
          ships=['RoboBoat', 'LLM safety'], href=GH + 'crane_explain_ros'),
     dict(key='control', title='Control & math', accent='#ff9a6e',
          tools='linear dynamical systems · underactuated control · thrust allocation · game theory · co-design',
          ships=['Wrong Gradient', 'Swarm'], href=GH + 'the_wrong_gradient'),
     dict(key='infra', title='Systems & networks', accent='#7fb8ff',
-         tools='Docker · Dev Containers · Linux admin · mesh networks · reverse-proxy tunnels · compute clusters · pytest',
+         tools='mesh networks · double NAT · reverse-proxy tunnels · compute clusters · Linux admin · Dev Containers',
          ships=['astro_dock', 'cx'], href=GH + 'cx'),
     dict(key='design', title='Hardware', accent='#ffb0c8',
-         tools='Jetson Orin · ODROID · ESP32 · RP2040 · KiCad PCBs · flight controllers · Onshape · Fusion 360',
+         tools='electrical integration · custom PCBs · pneumatics · flight controllers · modular docking',
          ships=['Modular fleet', 'RoboSub'], href=GH + 'modular_robot_morphology_aware_navigation'),
 ]
 

@@ -13,6 +13,8 @@ import random
 
 import numpy as np
 
+CORNER = 6  # pixel-stepped rounded corners, in art pixels
+
 from engine import Layer, mix as hmix, svg_doc, blink, draw_text, text_cells, ring
 from title import vector_text
 from paint import pixel_text, bay, hexa, ramp, band, flat, fbm, fbm1, mix, png_uri, rim
@@ -509,7 +511,7 @@ def render(phase, cal):
             '<stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>'
             '<radialGradient id="vig" cx=".5" cy=".35" r=".85"><stop offset=".6" stop-color="#000" stop-opacity="0"/>'
             '<stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>')
-    return svg_doc(W, H, body, style=''.join(css), defs=defs,
+    return svg_doc(W, H, body, style=''.join(css), defs=defs, corner=CORNER,
                    title='My GitHub contributions as a seabed, scanned by a BlueROV2')
 
 

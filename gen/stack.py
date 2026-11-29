@@ -10,10 +10,14 @@ FONT = fonts.SEMI()
 THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', deepen=0.0, wash=1.0),
           'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', deepen=0.45, wash=1.8)}
 
-# Grounded in Liam's resumes and GitHub language stats (Nov 2026). JS is implied by TypeScript.
+# Tools I use, grouped like the resume; row colours match the skill cards below (which list methods).
 STACK = [
-    ('LANGUAGES', '#ffd27a', ['Python', 'C#', 'C++', 'Rust', 'TypeScript', 'Java', 'HLSL / GLSL', 'LaTeX']),
-    ('WEB', '#b6f08a', ['Vue', 'React', 'Three.js', 'Astro', 'Postgres']),
+    ('LANGUAGES', '#ffd27a', ['Python', 'C#', 'C++', 'TypeScript', 'Java', 'HLSL / GLSL', 'LaTeX']),
+    ('ROBOTICS', '#4dffb0', ['ROS 2', 'Nav2', 'Unity', 'Gazebo', 'ArduPilot', 'PX4', 'MAVLink', 'WPILib']),
+    ('ML / AI', '#c8a6ff', ['PyTorch', 'OpenCV', 'NumPy', 'Hugging Face', 'vLLM', 'Ollama', 'MCP']),
+    ('INFRA', '#7fb8ff', ['Docker', 'Git', 'GitHub Actions', 'Linux', 'Cloudflare', 'pytest', 'Neovim']),
+    ('WEB', '#b6f08a', ['Vue', 'React', 'Three.js', 'GSAP', 'Postgres']),
+    ('HARDWARE', '#ffb0c8', ['Jetson Orin', 'ESP32', 'RP2040', 'KiCad', 'Onshape', 'Fusion 360']),
 ]
 
 

@@ -266,7 +266,20 @@ def ring(cx, cy, r):
     return out
 
 
-def svg_doc(w, h, body, style='', defs='', title=''):
+def corner_clip(w, h, r, cid='rc'):
+    """clipPath with pixel-stepped rounded corners of radius r (in art pixels)."""
+    rects = ['<rect x="0" y="%d" width="%d" height="%d"/>' % (r, w, h - 2 * r)]
+    for y in range(r):
+        inset = r - int(round(math.sqrt(r * r - (r - y - 0.5) ** 2)))
+        for yy in (y, h - 1 - y):
+            rects.append('<rect x="%d" y="%d" width="%d" height="1"/>' % (inset, yy, w - 2 * inset))
+    return '<clipPath id="%s">%s</clipPath>' % (cid, ''.join(rects))
+
+
+def svg_doc(w, h, body, style='', defs='', title='', corner=0):
+    if corner:
+        defs += corner_clip(w, h, corner)
+        body = '<g clip-path="url(#rc)">%s</g>' % body
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" '
             'shape-rendering="crispEdges" fill="none" stroke-width="1">'
             '<title>%s</title><style>%s</style><defs>%s</defs>%s</svg>') % (

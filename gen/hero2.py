@@ -5,6 +5,8 @@ import random
 
 import numpy as np
 
+CORNER = 6  # pixel-stepped rounded corners, in art pixels
+
 from engine import Layer, mix as hmix, mul, mask_rects, svg_doc, blink, draw_text, line
 from paint import (bay, hexa, ramp, band, fbm, fbm1, mix, png_uri, pine_mask, rim, flat, blobs_field, big_pine)
 from sprites import (BOAT, DRONE, ROTOR_A, ROTOR_B, ROVER2_A, ROVER2_B, ARM, LAMP, RUN_A, RUN_B, PETAL_A, PETAL_B,
@@ -812,7 +814,7 @@ def render(phase, variant='dither', style='wire'):
         tdefs, overlay = transition(variant, dur)
         defs += tdefs
         body = '<g>%s</g><g mask="url(#rm)">%s</g>%s' % (sim, real, overlay)
-    return svg_doc(W, H, body, style=''.join(css), defs=defs,
+    return svg_doc(W, H, body, style=''.join(css), defs=defs, corner=CORNER,
                    title='Liam Bray: a pixel mountain lake that sweeps between simulation and reality')
 
 
