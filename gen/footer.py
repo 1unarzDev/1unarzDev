@@ -1,11 +1,12 @@
 """Typeset footer: a short, specific 'off the clock' list and the 寺井 seal (light + dark)."""
+import fonts
 import random
 from engine import Layer, svg_doc
 from sprites import TERA, I_WELL
-from title import vector_text, ITALIC
+from title import vector_text
 
 W = 440
-SEMI = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
+SEMI = fonts.SEMI()
 THEMES = {'dark': dict(label='#7d8597', text='#b4bccb', head='#8a93a6'),
           'light': dict(label='#8a92a3', text='#4f5768', head='#7a8294')}
 LINES = [
@@ -39,7 +40,7 @@ def render(theme):
     H = 66
     body = ''
     for i, ln in enumerate(LINES):
-        body += vector_text(ITALIC, ln, 8.4, W / 2, 10 + i * 12, T['text'], tracking=0.08)
+        body += vector_text(fonts.ITALIC(), ln, 8.4, W / 2, 10 + i * 12, T['text'], tracking=0.08)
     body += seal(W / 2 - 10.5, 30)
     return svg_doc(W, H, body, title=' '.join(LINES))
 

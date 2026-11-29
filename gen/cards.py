@@ -1,10 +1,11 @@
 """Pixel skill cards (142x100, shown at 2x): icon, skill, tools, and the projects it shipped in."""
+import fonts
 from engine import Layer, svg_doc, draw_text, mix as hmix
 from paint import pixel_text
 
 W, H = 142, 114
-INTER = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
-SMALL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+INTER = fonts.SEMI()
+SMALL = fonts.SMALL()
 
 ICONS = {
     'sim': [  # wireframe cube
@@ -123,22 +124,22 @@ ICONS = {
 GH = 'https://github.com/1unarzDev/'
 CARDS = [
     dict(key='nav', title='Autonomy', accent='#4dffb0',
-         tools='ROS 2 · Nav2 · MPPI · behavior trees · EKF/UKF · RTAB-Map · MAVROS · ArduPilot',
-         ships=['RoboBoat', 'RoboSub'], href='https://github.com/mhseals/mhseals_testing'),
+         tools='ROS 2 · Nav2 · MPPI · behavior trees · dual-EKF · RTK GNSS · RTAB-Map SLAM · MAVROS / ArduPilot',
+         ships=['RoboBoat', 'RoboSub'], href='https://github.com/MHSeals/mhseals_nav'),
     dict(key='sim', title='Simulation', accent='#6ef6ff',
-         tools='Unity 6 · PhysX · HDRP · Gazebo · MuJoCo · Fossen hydrodynamics · Bayesian system ID',
-         ships=['CRANE', 'Calibrate'], href=GH + 'crane_ml'),
+         tools='Unity 6 · PhysX · Gazebo · Fossen hydrodynamics · 6-DoF drone dynamics · RK4 · Bayesian system ID',
+         ships=['CRANE', 'Co-design'], href=GH + 'crane_ml'),
     dict(key='learn', title='Vision & ML', accent='#c8a6ff',
-         tools='PyTorch · OpenCV · YOLO · object tracking · conformal prediction · LLM evals · MCP',
-         ships=['Trustworthy AI', 'RoboBoat'], href=GH + 'crane_explain_ros'),
-    dict(key='control', title='Control & theory', accent='#ff9a6e',
-         tools='MPPI · thrust allocation · system ID · game theory · morphology co-design',
-         ships=['Wrong Gradient', 'Co-design'], href=GH + 'the_wrong_gradient'),
-    dict(key='infra', title='Infrastructure', accent='#7fb8ff',
-         tools='Docker · Dev Containers · Git · pytest · Arch / Ubuntu · Neovim · tmux · SSH',
-         ships=['astro_dock', 'Test console'], href=GH + 'astro_dock'),
+         tools='PyTorch · OpenCV · RL (PPO) · CNN detection · 3D tracking · conformal prediction · LLM evals · MCP',
+         ships=['RoboBoat', 'LLM safety'], href=GH + 'crane_explain_ros'),
+    dict(key='control', title='Control & math', accent='#ff9a6e',
+         tools='linear dynamical systems · underactuated control · thrust allocation · game theory · co-design',
+         ships=['Wrong Gradient', 'Swarm'], href=GH + 'the_wrong_gradient'),
+    dict(key='infra', title='Systems & networks', accent='#7fb8ff',
+         tools='Docker · Dev Containers · Linux admin · mesh networks · reverse-proxy tunnels · compute clusters · pytest',
+         ships=['astro_dock', 'cx'], href=GH + 'cx'),
     dict(key='design', title='Hardware', accent='#ffb0c8',
-         tools='Jetson Orin · ODROID · RP2040 · flight controllers · Onshape · Fusion 360 · KiCad',
+         tools='Jetson Orin · ODROID · ESP32 · RP2040 · KiCad PCBs · flight controllers · Onshape · Fusion 360',
          ships=['Modular fleet', 'RoboSub'], href=GH + 'modular_robot_morphology_aware_navigation'),
 ]
 
@@ -196,6 +197,7 @@ def render(card):
         else:
             cur = t
     tl.append(cur)
+    assert len(tl) <= 4, 'card %s tools overflow: %r' % (card['key'], tl)
     for k, ln in enumerate(tl[:4]):
         pixel_text(L, ln, SMALL, 8, 8, 31 + k * 10, DIM, tracking=0.2)
     # divider + "shipped in" chips
@@ -222,7 +224,8 @@ def render(card):
 
 def main():
     for c in CARDS:
-        open('../assets/card-%s.svg' % c['key'], 'w').write(render(c))
+        svg = render(c)  # render before open(): a failed render must not truncate the asset
+        open('../assets/card-%s.svg' % c['key'], 'w').write(svg)
 
 
 if __name__ == '__main__':

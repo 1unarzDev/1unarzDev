@@ -171,7 +171,9 @@ def pixel_text(layer, text, font_path, size, x, y, color, align='left', tracking
     top-centre for 'center'. Returns the width in pixels."""
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype(font_path, size)
-    advs = [font.getlength(c) + tracking for c in text]
+    # small fonts hint '.' flush against its neighbours (Three.js read as Threejs): give it a pixel of air
+    advs = [font.getlength(c) + tracking + (2 if c == '.' and size <= 10 else 0) for c in text]
+    base = font.getbbox('x')[3] - 1
     width = int(round(sum(advs) - tracking)) + 2
     hgt = size + 6
     im = Image.new('L', (width + 4, hgt), 0)
@@ -179,7 +181,11 @@ def pixel_text(layer, text, font_path, size, x, y, color, align='left', tracking
     d.fontmode = '1'
     cx = 1
     for c, a in zip(text, advs):
-        d.text((round(cx), 0), c, fill=255, font=font)
+        px = round(cx) + (1 if c == '.' and size <= 10 else 0)
+        if c == '.' and size <= 10:
+            d.rectangle((px, base - 1, px + 1, base), fill=255)  # hinting can drop the dot entirely
+        else:
+            d.text((px, 0), c, fill=255, font=font)
         cx += a
     arr = np.array(im) > 0
     ys, xs = np.nonzero(arr)

@@ -4,6 +4,7 @@ The seabed IS the contribution graph: terrain height = commits per week, and the
 face holds the familiar 7x53 calendar as glowing crystals (brightness = commits that day).
 A BlueROV2 sweeps it with sonar; as the beam passes each week, that week's crystals flare
 and a "+N" return floats up. A sonar log shows the latest push."""
+import fonts
 import datetime as dt
 import json
 import math
@@ -67,6 +68,25 @@ def load_calendar(path='../data/contrib.json'):
         weeks.append({'start': start.isoformat(), 'days': days})
     return {'weeks': weeks, 'sample': True,
             'last_push': {'repo': '1unarzDev/astro_dock', 'when': '2 days ago'}}
+
+
+def cal_stats(weeks, today=None):
+    """Current daily streak (alive if today or yesterday had commits) and the busiest weekday."""
+    from zoneinfo import ZoneInfo
+    today = today or dt.datetime.now(ZoneInfo('America/Chicago')).date()
+    days = {}
+    for w in weeks:
+        d0 = dt.date.fromisoformat(w['start'])
+        for k, c in enumerate(w['days']):
+            days[d0 + dt.timedelta(days=k)] = c
+    d = today if days.get(today) else today - dt.timedelta(days=1)
+    streak = 0
+    while days.get(d):
+        streak += 1
+        d -= dt.timedelta(days=1)
+    per = [sum(w['days'][k] for w in weeks) for k in range(7)]  # 0 = Sunday
+    names = ['SUNDAYS', 'MONDAYS', 'TUESDAYS', 'WEDNESDAYS', 'THURSDAYS', 'FRIDAYS', 'SATURDAYS']
+    return streak, names[per.index(max(per))]
 
 
 def levels(weeks):
@@ -335,7 +355,11 @@ def render(phase, cal):
         for x, y in ring(sx + 53, sy + 11, r):
             if x > sx + 52:
                 pl.set(x, y, '#9ffcff')
-        pings.append(pl.svg('class="p%d"' % r_i))
+        # split each ring into 3 pixel groups that fade out at staggered times: the ping dissolves
+        grp = [Layer(), Layer(), Layer()]
+        for (x, y), c in pl.px.items():
+            grp[(x * 7 + y * 13 + r_i * 5) % 3].set(x, y, c)
+        pings.append(''.join(g.svg('class="p%d g%d"' % (r_i, gi)) for gi, g in enumerate(grp)))
     head = ''
     if night or phase in ('dusk', 'dawn'):
         hl = Layer()
@@ -405,7 +429,7 @@ def render(phase, cal):
         lab = Layer()
         if totals[i] and i in labelled:
             ly = tp - 14 - (i % 3) * 6 - (4 if i in best else 0)
-            pixel_text(lab, '+%d' % totals[i], '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf', 10,
+            pixel_text(lab, '+%d' % totals[i], fonts.SEMI(), 10,
                        int(cx), ly, '#fff3c8' if i in best else '#d8fff6', align='center', tracking=0.5,
                        shadow=hmix(DEEP[phase][-1], '#000000', .4))
         s0 = (t_i / T_LOOP - 0.02) % 1.0
@@ -426,15 +450,20 @@ def render(phase, cal):
             ani % (window(s0, 0.05), T_LOOP), fl.paths(), ani % (window(s0, 0.05), T_LOOP), fl.paths(),
             ani % (window(s0, 0.055), T_LOOP), rise, lab.paths() if lab.px else ''))
 
+    # sonar pings: each ring flashes on as the wave reaches it, then dissipates pixel-group by pixel-group
     for i in range(4):
-        css.append(blink('p%d' % i, 2.0, i * 12, i * 12 + 14))
+        st, peak = i * 12, 1.0 - 0.2 * i
+        for g in range(3):
+            end = st + 16 + 9 * g
+            css.append('@keyframes p%dg%d{0%%{opacity:0}%g%%{opacity:0}%g%%{opacity:%g}%g%%{opacity:0}100%%{opacity:0}}'
+                       '.p%d.g%d{animation:p%dg%d 2s linear infinite;opacity:0}'
+                       % (i, g, st, st + 1.5, peak, end, i, g, i, g))
     css += [blink('pa', .16, 0, 50), blink('pb', .16, 50, 100), blink('ta', .3, 0, 50), blink('tb', .3, 50, 100),
             blink('m0', 2.9, 0, 55), blink('m1', 2.1, 25, 80), blink('m2', 3.7, 45, 95),
             '@keyframes beam{0%{opacity:0}10%{opacity:.5}60%{opacity:.22}100%{opacity:0}}.beam{animation:beam 2s linear infinite}']
 
     # ---- HUD in hard-edged pixel type (Inter for values, DejaVu for small labels)
-    INTER = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
-    SMALL = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+    INTER = fonts.SEMI()
     lp = cal.get('last_push', {})
     total = sum(totals)
     lab_c, val_c = '#7df9ff', hmix(DEEP[phase][0], '#ffffff', .85)
@@ -448,8 +477,14 @@ def render(phase, cal):
     draw_text(hud, W - 7 - tw_, 5, 'THIS YEAR', lab_c, font='5', spacing=2)
     pixel_text(hud, '%s commits \u00b7 best week %d' % (format(total, ','), max(totals)),
                INTER, 10, W - 7, 16, val_c, align='right', tracking=0.5, shadow=sh_c)
-    pixel_text(hud, 'one stone per day of commits \u00b7 one ridge per week', SMALL, 8, W - 7, H - 11, dim_c,
-               align='right', tracking=0.6)
+    streak, busiest = cal_stats(weeks)
+    for txt, val, right in (('STREAK', '%d DAY%s' % (streak, '' if streak == 1 else 'S'), False),
+                            ('BUSIEST', busiest, True)):
+        _, lw = text_cells(txt + ' ', '5', spacing=2)
+        _, vw = text_cells(val, '5', spacing=2)
+        x0 = W - 7 - lw - vw if right else 7
+        draw_text(hud, x0, H - 11, txt, lab_c, font='5', spacing=2, shadow=sh_c)
+        draw_text(hud, x0 + lw, H - 11, val, val_c, font='5', spacing=2, shadow=sh_c)
     hud_svg = '<rect x="0" y="0" width="%d" height="26" fill="url(#hudfade)"/>' % W + hud.svg()
 
     bloom_src = png_uri(ecol, alpha=emis)

@@ -1,6 +1,7 @@
 """Typeset title card: pixel-rendered Inter Display Black where 'simulation' is a CRANE
 wireframe and 'reality.' is lit and blooming; Lora italic subline; Japanese caption.
 Light and dark variants for <picture>."""
+import fonts
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont, TTCollection
@@ -11,9 +12,6 @@ from engine import Layer, svg_doc
 from paint import hexa, ramp, flat, png_uri
 
 W, H = 440, 84
-DISPLAY = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
-ITALIC = '/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf'
-CJK = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
 
 THEMES = {
     'dark': dict(ink='#efe8de', shadow='#05060c', wire='#6ef6ff', wire_fill='#2a7f96',
@@ -22,9 +20,21 @@ THEMES = {
                   real=['#ff9f45', '#f47a4e', '#e0566a', '#b8407a'], sub='#4f5768', jp='#8a92a3', bloom=0.25),
 }
 
+# Alternative ramps for "reality." (dark theme, light theme). 'classic' is THEMES as-is; the
+# phase palettes take their colours from the hero sky of the same time of day.
+REAL = {
+    'classic': (None, None),
+    'sakura': (['#fff4dc', '#ffcfb4', '#ff9ec0', '#e870a8'], ['#f08a5a', '#ea6f86', '#d4568e', '#a8407e']),
+    'gold': (['#fff7c8', '#ffd27a', '#ffa858', '#ff7a4a'], ['#e8a020', '#e88a2a', '#e06a2a', '#c04a2a']),
+    'dawn': (['#ffe6b8', '#ffc8a0', '#eea0a8', '#b880b8'], ['#e88a5a', '#d8707a', '#b45e8e', '#7e4e98']),
+    'day': (['#fffbe0', '#ffe08a', '#ffbe5a', '#f0943a'], ['#e8a018', '#e48a1e', '#d8701e', '#b85418']),
+    'dusk': (['#ffd07a', '#f6874e', '#e05a62', '#a8407a'], ['#f07a2a', '#e05040', '#c03a5a', '#7e2a6a']),
+    'night': (['#f4f6ff', '#cdd6ff', '#a4b0f4', '#8a86e0'], ['#5a6ad8', '#4a58c8', '#4a44b0', '#3a3090']),
+}
+
 
 def text_mask(segments, size, tracking=0.6):
-    font = ImageFont.truetype(DISPLAY, size)
+    font = ImageFont.truetype(fonts.BLACK(), size)
     total = sum(font.getlength(s) for s, _ in segments) + tracking * sum(len(s) for s, _ in segments)
     masks = []
     x = (W - total) / 2
@@ -62,8 +72,11 @@ def vector_text(path, text, size, cx, baseline, color, tracking=0.0, font_index=
     return '<path fill="%s" shape-rendering="geometricPrecision" d="%s"/>' % (color, ''.join(parts))
 
 
-def render(theme):
-    T = THEMES[theme]
+def render(theme, palette='classic'):
+    T = dict(THEMES[theme])
+    ramp_ = REAL[palette][0 if theme == 'dark' else 1]
+    if ramp_:
+        T['real'] = ramp_
     segs = text_mask([('I bring ', 'ink'), ('simulation', 'wire'), (' to ', 'ink'), ('reality.', 'real')], 28)
     yy, xx = np.mgrid[0:H, 0:W]
     lay = Layer()
@@ -113,9 +126,9 @@ def render(theme):
         src = png_uri(gcol, alpha=glow)
         bloom = ('<image width="%d" height="%d" href="%s" filter="url(#tb)" style="mix-blend-mode:%s" opacity="%g"/>'
                  % (W, H, src, 'screen' if theme == 'dark' else 'multiply', T['bloom']))
-    sub = vector_text(ITALIC, "Built in worlds that don’t exist, for the one that does.", 11.5, W / 2, 56,
+    sub = vector_text(fonts.ITALIC(), "Built in worlds that don’t exist, for the one that does.", 11.5, W / 2, 56,
                       T['sub'], tracking=0.15)
-    jp = vector_text(CJK, 'シミュレーションを、現実に。', 7, W / 2, 75, T['jp'], tracking=1.8, font_index=0)
+    jp = vector_text(fonts.CJK(), 'シミュレーションを、現実に。', 7, W / 2, 75, T['jp'], tracking=1.8, font_index=0)
     defs = '<filter id="tb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'
     body = bloom + lay.svg() + sub + jp
     return svg_doc(W, H, body, defs=defs,

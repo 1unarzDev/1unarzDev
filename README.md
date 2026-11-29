@@ -19,17 +19,17 @@
 I build robots that learn in simulation and hold up in the real world. I created **[CRANE](https://github.com/1unarzDev/crane_ml)**, a simulator that runs one ROS 2 autonomy stack across boats, submarines, ground robots and drones, and tunes itself to the real machine from its own logs. I lead software for our **RoboBoat** and **RoboSub** teams. My research is on sim-to-real calibration, robot co-design and trustworthy robot AI, and I co-founded **Project Nebula**, a robotics-education nonprofit that mentors student teams.
 
 <p align="center">
-  <img src="assets/stack.svg" width="97%" alt="Languages: Python, C++, C#, Java, TypeScript, JavaScript, Bash, LaTeX.">
-  <a href="https://github.com/mhseals/mhseals_testing"><img src="assets/card-nav.svg" width="32%" alt="Autonomy: ROS 2 · Nav2 · MPPI · behavior trees · EKF/UKF · RTAB-Map · MAVROS · ArduPilot. Used in RoboBoat, RoboSub."></a>
-  <a href="https://github.com/1unarzDev/crane_ml"><img src="assets/card-sim.svg" width="32%" alt="Simulation: Unity 6 · PhysX · HDRP · Gazebo · MuJoCo · Fossen hydrodynamics · Bayesian system ID. Used in CRANE, Calibrate."></a>
-  <a href="https://github.com/1unarzDev/crane_explain_ros"><img src="assets/card-learn.svg" width="32%" alt="Vision &amp; ML: PyTorch · OpenCV · YOLO · object tracking · conformal prediction · LLM evals · MCP. Used in Trustworthy AI, RoboBoat."></a>
-  <a href="https://github.com/1unarzDev/the_wrong_gradient"><img src="assets/card-control.svg" width="32%" alt="Control &amp; theory: MPPI · thrust allocation · system ID · game theory · morphology co-design. Used in Wrong Gradient, Co-design."></a>
-  <a href="https://github.com/1unarzDev/astro_dock"><img src="assets/card-infra.svg" width="32%" alt="Infrastructure: Docker · Dev Containers · Git · pytest · Arch / Ubuntu · Neovim · tmux · SSH. Used in astro_dock, Test console."></a>
-  <a href="https://github.com/1unarzDev/modular_robot_morphology_aware_navigation"><img src="assets/card-design.svg" width="32%" alt="Hardware: Jetson Orin · ODROID · RP2040 · flight controllers · Onshape · Fusion 360 · KiCad. Used in Modular fleet, RoboSub."></a>
+  <img src="assets/stack.svg" width="97%" alt="Languages: Python, C#, C++, Rust, TypeScript, Java, HLSL/GLSL, LaTeX. Web: Vue, React, Three.js, Astro, Postgres.">
+  <a href="https://github.com/MHSeals/mhseals_nav"><img src="assets/card-nav.svg" width="32%" alt="Autonomy: ROS 2 · Nav2 · MPPI · behavior trees · dual-EKF · RTK GNSS · RTAB-Map SLAM · MAVROS / ArduPilot. Used in RoboBoat, RoboSub."></a>
+  <a href="https://github.com/1unarzDev/crane_ml"><img src="assets/card-sim.svg" width="32%" alt="Simulation: Unity 6 · PhysX · Gazebo · Fossen hydrodynamics · 6-DoF drone dynamics · RK4 · Bayesian system ID. Used in CRANE, Co-design."></a>
+  <a href="https://github.com/1unarzDev/crane_explain_ros"><img src="assets/card-learn.svg" width="32%" alt="Vision &amp; ML: PyTorch · OpenCV · RL (PPO) · CNN detection · 3D tracking · conformal prediction · LLM evals · MCP. Used in RoboBoat, LLM safety."></a>
+  <a href="https://github.com/1unarzDev/the_wrong_gradient"><img src="assets/card-control.svg" width="32%" alt="Control &amp; math: linear dynamical systems · underactuated control · thrust allocation · game theory · co-design. Used in Wrong Gradient, Swarm."></a>
+  <a href="https://github.com/1unarzDev/cx"><img src="assets/card-infra.svg" width="32%" alt="Systems &amp; networks: Docker · Dev Containers · Linux admin · mesh networks · reverse-proxy tunnels · compute clusters · pytest. Used in astro_dock, cx."></a>
+  <a href="https://github.com/1unarzDev/modular_robot_morphology_aware_navigation"><img src="assets/card-design.svg" width="32%" alt="Hardware: Jetson Orin · ODROID · ESP32 · RP2040 · KiCad PCBs · flight controllers · Onshape · Fusion 360. Used in Modular fleet, RoboSub."></a>
 </p>
 
 <p align="center">
-  <img src="assets/deep.svg" width="100%" alt="Underwater pixel scene: a BlueROV2 scans a seabed built from my GitHub contributions. Each glowing stone is a day of commits.">
+  <img src="assets/deep.svg" width="100%" alt="Underwater pixel scene: a BlueROV2 scans a seabed built from my GitHub contributions. Each glowing stone is a day of commits; the readout shows my current streak and busiest weekday.">
 </p>
 
 <p align="center">

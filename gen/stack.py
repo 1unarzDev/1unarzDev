@@ -1,16 +1,18 @@
 """Tech stack panel: languages, frameworks and tools, as pixel chips grouped by category.
 Edit STACK to add or remove items; everything re-lays itself out."""
+import fonts
 from PIL import ImageFont
 from engine import Layer, svg_doc, draw_text, text_cells, mix as hmix
 from paint import pixel_text
 
 W = 440
-FONT = '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'
+FONT = fonts.SEMI()
 BG, EDGE, INK = '#10141d', '#2a3244', '#eef2f8'
 
-# Grounded in Liam's engineering and research resumes (Nov 2026).
+# Grounded in Liam's resumes and GitHub language stats (Nov 2026). JS is implied by TypeScript.
 STACK = [
-    ('LANGUAGES', '#ffd27a', ['Python', 'C++', 'C#', 'Java', 'TypeScript', 'JavaScript', 'Bash', 'LaTeX']),
+    ('LANGUAGES', '#ffd27a', ['Python', 'C#', 'C++', 'Rust', 'TypeScript', 'Java', 'HLSL / GLSL', 'LaTeX']),
+    ('WEB', '#b6f08a', ['Vue', 'React', 'Three.js', 'Astro', 'Postgres']),
 ]
 
 
@@ -23,7 +25,7 @@ def render(show_unconfirmed=True):
         x, ry = 84, y
         chips = []
         for it in items:
-            w = int(font.getlength(it) + 0.2 * len(it)) + 9
+            w = int(font.getlength(it) + 0.2 * len(it)) + 8
             if x + w > W - 10:
                 x, ry = 84, ry + 18
             chips.append((it, x, ry, w))
