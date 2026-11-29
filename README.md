@@ -1,14 +1,40 @@
-# 💫 About Me:
-👋 Hi, I’m Liam Bray, a student who loves to learn new things.<br>👀 I’m interested in competitive programming, mathematics, robotics, and data science/ML.<br>🌱 I’m currently learning ROS, Unity, Web Dev, Java, and C++.<br>🔭I'm looking to collaborate on any innovative programming projects.<br>🚀 I’m currently working on creating a portfolio website using Vue, GSAP, and Three.
+<!-- Hand-generated pixel art (gen/). The lake follows Arlington, TX time: an Action swaps assets between dawn, day, dusk and night. -->
 
-# 🌐 Socials:
-[![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discordapp.com/users/900545493149573160) [![Stack Overflow](https://img.shields.io/badge/-Stackoverflow-FE7A16?logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/28137244) [![Codepen](https://img.shields.io/badge/Codepen-000000?style=for-the-badge&logo=codepen&logoColor=white)](https://codepen.io/1unarzDev) 
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Pixel-art mountain lake: my RoboBoat between buoys, drones overhead, and two docked modular rovers (one carrying the arm) by a workshop on the shore. Every few seconds the scene dissolves into CRANE's simulated sensor view and back.">
+</p>
 
-# 💻 Tech Stack:
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Nuxt JS](https://img.shields.io/badge/Nuxt-002E3B?style=for-the-badge&logo=nuxt.js&logoColor=#00DC82) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![Three js](https://img.shields.io/badge/threejs-black?style=for-the-badge&logo=three.js&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Cisco](https://img.shields.io/badge/cisco-%23049fd9.svg?style=for-the-badge&logo=cisco&logoColor=black) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/title-dark.svg">
+    <img src="assets/title-light.svg" width="88%" alt="I bring simulation to reality. Built in worlds that don't exist, for the one that does.">
+  </picture>
+</p>
+<p align="center">
+  <a href="https://liambray.dev"><b>liambray.dev</b></a> &nbsp;·&nbsp;
+  <a href="https://linkedin.com/in/liam-brayy">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:liambray_@outlook.com">Email</a>
+</p>
 
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=1unarzDev&theme=dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=1unarzDev&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=1unarzDev&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact&exclude_repo=Seamates,Config,WOLServer,crane_sim)
-![](https://komarev.com/ghpvc/?username=1unarzDev&color=blue)
+I build robots that learn in simulation and hold up in the real world. I created **[CRANE](https://github.com/1unarzDev/crane_ml)**, a simulator that runs one ROS 2 autonomy stack across boats, submarines, ground robots and drones, and tunes itself to the real machine from its own logs. I lead software for our **RoboBoat** and **RoboSub** teams. My research is on sim-to-real calibration, robot co-design and trustworthy robot AI, and I co-founded **Project Nebula**, a robotics-education nonprofit that mentors student teams.
+
+<p align="center">
+  <img src="assets/stack.svg" width="97%" alt="Languages: Python, C++, C#, Java, TypeScript, JavaScript, Bash, LaTeX.">
+  <a href="https://github.com/mhseals/mhseals_testing"><img src="assets/card-nav.svg" width="32%" alt="Autonomy: ROS 2 · Nav2 · MPPI · behavior trees · EKF/UKF · RTAB-Map · MAVROS · ArduPilot. Used in RoboBoat, RoboSub."></a>
+  <a href="https://github.com/1unarzDev/crane_ml"><img src="assets/card-sim.svg" width="32%" alt="Simulation: Unity 6 · PhysX · HDRP · Gazebo · MuJoCo · Fossen hydrodynamics · Bayesian system ID. Used in CRANE, Calibrate."></a>
+  <a href="https://github.com/1unarzDev/crane_explain_ros"><img src="assets/card-learn.svg" width="32%" alt="Vision &amp; ML: PyTorch · OpenCV · YOLO · object tracking · conformal prediction · LLM evals · MCP. Used in Trustworthy AI, RoboBoat."></a>
+  <a href="https://github.com/1unarzDev/the_wrong_gradient"><img src="assets/card-control.svg" width="32%" alt="Control &amp; theory: MPPI · thrust allocation · system ID · game theory · morphology co-design. Used in Wrong Gradient, Co-design."></a>
+  <a href="https://github.com/1unarzDev/astro_dock"><img src="assets/card-infra.svg" width="32%" alt="Infrastructure: Docker · Dev Containers · Git · pytest · Arch / Ubuntu · Neovim · tmux · SSH. Used in astro_dock, Test console."></a>
+  <a href="https://github.com/1unarzDev/modular_robot_morphology_aware_navigation"><img src="assets/card-design.svg" width="32%" alt="Hardware: Jetson Orin · ODROID · RP2040 · flight controllers · Onshape · Fusion 360 · KiCad. Used in Modular fleet, RoboSub."></a>
+</p>
+
+<p align="center">
+  <img src="assets/deep.svg" width="100%" alt="Underwater pixel scene: a BlueROV2 scans a seabed built from my GitHub contributions. Each glowing stone is a day of commits.">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <img src="assets/footer-light.svg" width="88%" alt="I run at dawn, train calisthenics, and ski the steepest runs I can find. Most summers I'm in Funabashi, Japan, with my grandparents.">
+  </picture>
+</p>
