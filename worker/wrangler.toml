@@ -4,4 +4,4 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 
 [triggers]
-crons = ["7 * * * *"]   # hourly; GitHub's own schedule only fires about once a day
+crons = ["1 * * * *"]   # a minute past each hour; GitHub's own schedule only fires about once a day
