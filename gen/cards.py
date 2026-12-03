@@ -134,13 +134,13 @@ CARDS = [
          ships=['RoboBoat', 'LLM safety'], href=GH + 'crane_explain_ros'),
     dict(key='control', title='Control & math', accent='#ff9a6e',
          tools='linear dynamical systems · underactuated control · thrust allocation · game theory · co-design',
-         ships=['Wrong Gradient', 'Swarm'], href=GH + 'fleet_coordination'),
+         ships=['Hydroid', 'Wrong Gradient', 'Swarm'], href=GH + 'fleet_coordination'),
     dict(key='infra', title='Systems & networks', accent='#7fb8ff',
          tools='mesh networks · double NAT · reverse-proxy tunnels · compute clusters · Linux admin · Dev Containers',
          ships=['astro_dock', 'cx'], href=GH + 'cx'),
     dict(key='design', title='Hardware', accent='#ffb0c8',
          tools='electrical integration · custom PCBs · pneumatics · flight controllers · modular docking',
-         ships=['Modular fleet', 'RoboSub'], href=GH + 'modular_robot_morphology_aware_navigation'),
+         ships=['Tether', 'Modular fleet', 'RoboSub'], href=GH + 'modular_robot_morphology_aware_navigation'),
 ]
 
 # dark mirrors GitHub's dark canvas; light uses GitHub's light greys, with accents deepened for contrast on white
@@ -231,9 +231,9 @@ def render(card, theme='dark', pos=(0, 0)):
         pixel_text(L, ln, SMALL, 8, 8, 31 + k * 10, DIM, tracking=0.2)
     # divider + "shipped in" chips
     for x in range(8, W - 8, 2):
-        L.set(x, 74, EDGE)
-    draw_text(L, 8, 79, 'USED IN', deep(at(8, 79)), font='3', spacing=1)
-    x, y = 8, 88
+        L.set(x, 72, EDGE)
+    draw_text(L, 8, 76, 'USED IN', deep(at(8, 76)), font='3', spacing=1)
+    x, y = 8, 84   # two chip rows fit: 84-94 and 97-107, clear of the bottom edge
     for name in card['ships']:
         from PIL import ImageFont
         wtxt = int(ImageFont.truetype(SMALL, 8).getlength(name) + 0.2 * len(name)) + 8
