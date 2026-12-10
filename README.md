@@ -41,7 +41,7 @@ I build robots that learn in simulation and hold up in the real world. I created
 <p align="center">
   <a href="https://stats.fm/liambray"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/music-dark.svg">
-    <img src="assets/music-light.svg" width="60%" alt="On repeat: my most-played track of the past four weeks and the artists I've had on lately, from stats.fm, updated hourly.">
+    <img src="assets/music-light.svg" width="88%" alt="On repeat: my most-played track of the past four weeks, my top artists lately, and how much I listened, from stats.fm, updated hourly.">
   </picture></a>
 </p>
 

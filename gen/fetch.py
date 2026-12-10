@@ -39,7 +39,7 @@ def music():
         t = tracks[0]
         out = {'track': t['track']['name'], 'artist': ', '.join(a['name'] for a in t['track']['artists']),
                'plays': t['streams'], 'artists': [a['artist']['name'] for a in artists],
-               'hours': round((stats.get('durationMs') or 0) / 3.6e6)}
+               'hours': round((stats.get('durationMs') or 0) / 3.6e6), 'streams': stats.get('count') or 0}
         img = (t['track'].get('albums') or [{}])[0].get('image')
         if img:
             img = img.replace('768x768bb', '96x96bb')

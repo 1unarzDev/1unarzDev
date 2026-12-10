@@ -5,10 +5,32 @@ import fonts
 from engine import Layer, svg_doc, draw_text, mix as hmix, bayer
 from paint import pixel_text
 
-W, H = 300, 64
+W, H = 440, 64
 C = 46                                  # cover size in pixels, drawn at (9, 9)
-THEMES = {'dark': dict(bg='#10141d', edge='#2a3244', ink='#eef2f8', dim='#8f9ab0', faint='#5d6779', acc='#f2b3c6'),
-          'light': dict(bg='#f6f8fa', edge='#d0d7de', ink='#1f2328', dim='#59636e', faint='#9aa3ae', acc='#e679a8')}
+R = 5                                   # corner radius, in pixels
+FAINT = {'dark': '#5d6779', 'light': '#9aa3ae'}
+
+
+def palette(theme):
+    """The cards' live colours (schemes.apply_live sets cards.THEMES and field.STOPS), so this reads as one more card."""
+    import schemes, cards, field
+    schemes.apply_live()
+    T = dict(cards.THEMES[theme])
+    T['faint'] = FAINT[theme]
+    deep = lambda c: hmix(c, T['ink'], T['deepen'])
+    T['grad'] = lambda x, y: field.stepped(x / W, x, y)        # dithered tide gradient, left to right
+    T['at'] = lambda x: deep(field.flat(x / W))                 # flat accent at x, for marks and labels
+    T['deep'] = deep
+    return T
+
+
+def inside(x, y):
+    """Pixel-stepped rounded rectangle."""
+    import math
+    for cx, cy in ((R, R), (W - 1 - R, R), (R, H - 1 - R), (W - 1 - R, H - 1 - R)):
+        if (x < R and cx == R or x > W - 1 - R and cx == W - 1 - R) and (y < R and cy == R or y > H - 1 - R and cy == H - 1 - R):
+            return math.hypot(x - cx, y - cy) <= R + .35
+    return 0 <= x < W and 0 <= y < H
 
 
 def cover_png(path, bg):
@@ -39,37 +61,55 @@ def fit(s, size, maxw, font=None):
 
 
 def render(theme, m, cover):
-    T = THEMES[theme]
+    T = palette(theme)
+    BG, EDGE, k = T['bg'], T['edge'], T['wash']
     L = Layer()
     for y in range(H):
         for x in range(W):
-            if not (9 <= x < 9 + C and 9 <= y < 9 + C):           # leave the cover's square open
-                L.set(x, y, T['edge'] if x in (0, W - 1) or y in (0, H - 1) else T['bg'])
-    for (x, y) in ((1, 1), (W - 2, 1), (1, H - 2), (W - 2, H - 2)):      # pixel-rounded corners
-        L.set(x, y, T['edge'])
-    # cover frame
-    for i in range(-1, C + 1):
+            if not inside(x, y) or (9 <= x < 9 + C and 9 <= y < 9 + C):
+                continue
+            if not all(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                c = EDGE
+            elif y < 30:                                         # the cards' soft wash along the top
+                c = hmix(BG, T['grad'](x, y), k * (0.10 * (1 - y / 30) ** 1.5 + 0.02))
+            else:
+                c = BG
+            L.set(x, y, c)
+    for x in range(R, W - R):                                    # the cards' gradient highlight under the top edge
+        L.set(x, 1, hmix(EDGE, T['deep'](T['grad'](x, 1)), .5))
+    for i in range(-1, C + 1):                                   # cover frame
         for (x, y) in ((9 + i, 8), (9 + i, 9 + C), (8, 9 + i), (9 + C, 9 + i)):
-            L.set(x, y, T['edge'])
-    x0 = 9 + C + 10
-    draw_text(L, x0, 10, 'ON REPEAT', T['acc'], font='3', spacing=1)
-    pixel_text(L, fit(m['track'], 10, W - x0 - 10), fonts.SEMI(), 10, x0, 18, T['ink'], tracking=0.3)
-    pixel_text(L, fit('%s · %d plays' % (m['artist'], m['plays']), 8, W - x0 - 10, fonts.SMALL()), fonts.SMALL(), 8,
-               x0, 31, T['dim'], tracking=0.2)
-    for x in range(x0, W - 9, 2):
-        L.set(x, 43, T['edge'])
-    draw_text(L, x0, 48, 'LATELY', T['faint'], font='3', spacing=1)
-    pixel_text(L, fit(' · '.join(m['artists'][:3]), 8, W - x0 - 38, fonts.SMALL()), fonts.SMALL(), 8, x0 + 28, 46,
-               T['dim'], tracking=0.2)
+            L.set(x, y, EDGE)
 
-    # a seven-bar equaliser beside the label, stepping like the portfolio's
+    # middle: the track
+    x0, x1 = 9 + C + 10, 292
+    draw_text(L, x0, 10, 'ON REPEAT', T['at'](x0), font='3', spacing=1)
+    pixel_text(L, fit(m['track'], 10, x1 - x0 - 6), fonts.SEMI(), 10, x0, 18, T['ink'], tracking=0.3)
+    pixel_text(L, fit('%s · %d plays' % (m['artist'], m['plays']), 8, x1 - x0 - 6, fonts.SMALL()), fonts.SMALL(), 8,
+               x0, 31, T['dim'], tracking=0.2)
+    for x in range(x0, x1 - 4, 2):
+        L.set(x, 43, EDGE)
+    draw_text(L, x0, 48, 'PAST 4 WEEKS', T['faint'], font='3', spacing=1)
+    stats = '%s hours · %s streams' % (format(m.get('hours', 0), ','), format(m.get('streams', 0), ','))
+    pixel_text(L, stats, fonts.SMALL(), 8, x0 + 54, 46, T['dim'], tracking=0.2)
+
+    # right: who's been on lately
+    for y in range(9, 9 + C, 2):
+        L.set(x1 + 2, y, EDGE)
+    x2 = x1 + 13
+    draw_text(L, x2, 10, 'LATELY', T['at'](x2), font='3', spacing=1)
+    for i, a in enumerate(m['artists'][:3]):
+        draw_text(L, x2, 21 + i * 12, str(i + 1), T['faint'], font='3', spacing=1)
+        pixel_text(L, fit(a, 8, W - x2 - 18, fonts.SMALL()), fonts.SMALL(), 8, x2 + 8, 18 + i * 12, T['dim'], tracking=0.2)
+
+    # a seven-bar equaliser beside the label, stepping like the portfolio's, in the gradient at its spot
     eq, css = '', ''
     ex = x0 + 44
     for i, (lo, hi, dur) in enumerate(((1, 5, 1.3), (2, 6, 1.7), (1, 4, 1.1), (3, 6, 1.9), (1, 5, 1.4), (2, 4, 1.2),
                                        (1, 3, 1.6))):
         bar = Layer()
         for y in range(6):
-            bar.set(ex + i * 2, 10 + y, T['acc'])
+            bar.set(ex + i * 2, 10 + y, T['at'](ex + i * 2))
         eq += bar.svg('class="b%d"' % i)
         css += ('@keyframes q%d{0%%,100%%{transform:scaleY(%.2f)}50%%{transform:scaleY(%.2f)}}'
                 '.b%d{transform-box:fill-box;transform-origin:bottom;animation:q%d %.1fs steps(4) infinite %.1fs}'
@@ -77,14 +117,15 @@ def render(theme, m, cover):
     css += '@media (prefers-reduced-motion:reduce){[class^=b]{animation:none}}'
     img = ('<image x="9" y="9" width="%d" height="%d" style="image-rendering:pixelated" '
            'href="data:image/png;base64,%s"/>' % (C, C, cover)) if cover else ''
-    title = 'On repeat: %s by %s. Lately: %s.' % (m['track'], m['artist'], ', '.join(m['artists'][:4]))
+    title = 'On repeat: %s by %s. Lately: %s. %s in the past four weeks.' % (
+        m['track'], m['artist'], ', '.join(m['artists'][:3]), stats)
     return svg_doc(W, H, img + L.svg() + eq, style=css, title=title)
 
 
 def main():
     m = json.load(open('../data/music.json'))
-    for th in THEMES:
-        cov = cover_png('../data/cover.jpg', THEMES[th]['bg']) if os.path.exists('../data/cover.jpg') else ''
+    for th in ('dark', 'light'):
+        cov = cover_png('../data/cover.jpg', palette(th)['bg']) if os.path.exists('../data/cover.jpg') else ''
         open('../assets/music-%s.svg' % th, 'w').write(render(th, m, cov))
 
 
