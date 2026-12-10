@@ -10,8 +10,9 @@ SEMI = fonts.SEMI()
 THEMES = {'dark': dict(label='#7d8597', text='#b4bccb', head='#8a93a6'),
           'light': dict(label='#8a92a3', text='#4f5768', head='#7a8294')}
 LINES = [
-    'I run at dawn, train calisthenics, and ski the steepest runs I can find.',
-    'Most summers I\u2019m in Funabashi, Japan, with my grandparents.',
+    'At the break of dawn I\u2019m out running, and by sunrise I\u2019m in my garage building robots.',
+    'At sunset I\u2019m doing muscle-ups, and I study through the night with Daniel Caesar in my headphones.',
+    'Winters break the routine with double blacks; summers move it to Funabashi, Japan, my second home.',
 ]
 
 
@@ -37,11 +38,11 @@ def seal(x0, y0):
 
 def render(theme):
     T = THEMES[theme]
-    H = 66
+    H = 42 + 12 * len(LINES)
     body = ''
     for i, ln in enumerate(LINES):
         body += vector_text(fonts.ITALIC(), ln, 8.4, W / 2, 10 + i * 12, T['text'], tracking=0.08)
-    body += seal(W / 2 - 10.5, 30)
+    body += seal(W / 2 - 10.5, 6 + 12 * len(LINES))
     return svg_doc(W, H, body, title=' '.join(LINES))
 
 

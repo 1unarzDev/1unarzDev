@@ -8,6 +8,8 @@ import datetime as dt, json, os, sys, urllib.request
 USER = os.environ.get('GH_USER', '1unarzDev')
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
 OUT = '../data/contrib.json'
+STATSFM = os.environ.get('STATSFM_USER', 'liambray')
+MUSIC = '../data/music.json'
 
 Q = '''query($u:String!){ user(login:$u){ contributionsCollection{ contributionCalendar{
   weeks{ firstDay contributionDays{ weekday contributionCount } } } } } }'''
@@ -23,6 +25,30 @@ def api(url, body=None):
 def ago(ts):
     days = (dt.datetime.now(dt.timezone.utc).date() - dt.datetime.fromisoformat(ts.replace('Z', '+00:00')).date()).days
     return 'today' if days <= 0 else 'yesterday' if days == 1 else '%d days ago' % days
+
+
+def music():
+    """stats.fm, past four weeks: the most-played track (with its cover) and top artists. Keeps the last good copy on failure."""
+    base = 'https://api.stats.fm/api/v1/users/%s/' % STATSFM
+    get = lambda p: json.load(urllib.request.urlopen(urllib.request.Request(
+        base + p, headers={'User-Agent': 'profile-readme', 'Accept': 'application/json'}), timeout=30))
+    try:
+        tracks = get('top/tracks?range=weeks&limit=1')['items']
+        artists = get('top/artists?range=weeks&limit=5')['items']
+        stats = get('streams/stats?range=weeks')['items']
+        t = tracks[0]
+        out = {'track': t['track']['name'], 'artist': ', '.join(a['name'] for a in t['track']['artists']),
+               'plays': t['streams'], 'artists': [a['artist']['name'] for a in artists],
+               'hours': round((stats.get('durationMs') or 0) / 3.6e6)}
+        img = (t['track'].get('albums') or [{}])[0].get('image')
+        if img:
+            img = img.replace('768x768bb', '96x96bb')
+            with urllib.request.urlopen(urllib.request.Request(img, headers={'User-Agent': 'profile-readme'}), timeout=30) as r:
+                open('../data/cover.jpg', 'wb').write(r.read())
+        json.dump(out, open(MUSIC, 'w'), ensure_ascii=False, separators=(',', ':'))
+        print('music:', out)
+    except Exception as e:
+        print('music: kept last copy (%s)' % e)
 
 
 def main():
@@ -47,6 +73,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'weeks': weeks, 'last_push': last_push}, open(OUT, 'w'), separators=(',', ':'))
+    music()
     print('weeks:', len(weeks), 'total:', sum(sum(w['days']) for w in weeks), 'last push:', last_push)
 
 

@@ -39,8 +39,15 @@ I build robots that learn in simulation and hold up in the real world. I created
 </p>
 
 <p align="center">
+  <a href="https://stats.fm/liambray"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/music-dark.svg">
+    <img src="assets/music-light.svg" width="60%" alt="On repeat: my most-played track of the past four weeks and the artists I've had on lately, from stats.fm, updated hourly.">
+  </picture></a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-    <img src="assets/footer-light.svg" width="88%" alt="I run at dawn, train calisthenics, and ski the steepest runs I can find. Most summers I'm in Funabashi, Japan, with my grandparents.">
+    <img src="assets/footer-light.svg" width="88%" alt="At the break of dawn I'm out running, and by sunrise I'm in my garage building robots. At sunset I'm doing muscle-ups, and I study through the night with Daniel Caesar in my headphones. Winters break the routine with double blacks; summers move it to Funabashi, Japan, my second home.">
   </picture>
 </p>

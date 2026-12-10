@@ -8,7 +8,7 @@
 The GitHub Action runs `live` hourly; the hero art is static per phase, so only
 the seabed (contributions + its HUD clock) and the clock line are re-rendered.
 """
-import datetime as dt, shutil, sys
+import datetime as dt, os, shutil, sys
 from zoneinfo import ZoneInfo
 
 DEFAULT_STYLE = 'wire'
@@ -27,6 +27,9 @@ def phase_now():
 def render_deep():
     import deep3, clock
     clock.main()                 # the hour in Arlington, under the title
+    import music
+    if os.path.exists("../data/music.json"):
+        music.main()             # on repeat, from stats.fm
     cal = deep3.load_calendar()
     for ph in PHASES:
         open('../assets/deep-%s.svg' % ph, 'w').write(deep3.render(ph, cal))
